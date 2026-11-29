@@ -3,9 +3,23 @@
     "apps": [],
     "details": [
       {
-        "appIDs": ["4MU58G3C6C.com.Producciones4D.Rarium"],
+        "appIDs": [
+          "4MU58G3C6C.com.Producciones4D.Rarium"
+        ],
         "components": [
-          { "/": "/raro/*" }
+          {
+            "/": "/raro/*"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "4MU58G3C6C.com.Producciones4D.DuoGym"
+        ],
+        "components": [
+          {
+            "/": "/duogym/j/*"
+          }
         ]
       }
     ]

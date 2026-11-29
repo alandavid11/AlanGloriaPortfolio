@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DuoGym — Únete a mi duo</title>
+  <meta name="description" content="Entrena conmigo en DuoGym: cada quien con su plan y los dos ven cómo va el otro, en vivo." />
+  <meta name="robots" content="noindex" />
+  <meta name="apple-itunes-app" content="app-id=6840480141" />
+  <link rel="icon" href="/duogym/icon.png" />
+  <meta property="og:title" content="Únete a mi duo en DuoGym" />
+  <meta property="og:description" content="Cada quien con su plan. Los dos ven cómo va el otro, en vivo." />
+  <meta property="og:image" content="https://www.alangloria.com/duogym/icon.png" />
+  <style>
+:root { --bg:#0B0C0C; --bg2:#121413; --hair:#222523; --ink:#ECEDE8; --ink2:#A3A7A0; --lime:#C8F03C; --pink:#FF2E6E; --white:#F4F4F0; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+.wrap { max-width:520px; margin:0 auto; padding:48px 24px 64px; }
+.icon { width:88px; height:88px; border-radius:20px; box-shadow:0 10px 40px rgba(200,240,60,0.18); }
+.lines { font-size:clamp(40px,11vw,58px); font-weight:800; letter-spacing:-0.045em; line-height:1.0; margin:28px 0 16px; }
+.lines span { display:block; }
+p { color:var(--ink2); font-size:17px; line-height:1.6; margin:0 0 28px; }
+.label { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink2); margin:0 0 10px; }
+.code { display:flex; gap:8px; margin-bottom:12px; }
+.code b { flex:1; height:64px; display:flex; align-items:center; justify-content:center; background:var(--bg2); border-bottom:3px solid var(--lime); font:700 30px ui-monospace,SFMono-Regular,Menlo,monospace; }
+.btn { display:block; width:100%; text-align:center; padding:18px; border-radius:3px; font-weight:700; font-size:18px; text-decoration:none; margin-top:12px; border:none; cursor:pointer; }
+.primary { background:var(--lime); color:var(--bg); }
+.ghost { background:transparent; color:var(--ink); border:1px solid #363A35; }
+.steps { color:var(--ink2); font-size:15px; line-height:1.7; margin-top:28px; padding-left:20px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="icon" src="/duogym/icon.png" alt="DuoGym" />
+    <div class="lines"><span style="color:var(--white)" data-es="Tu ritmo." data-en="Your pace.">Tu ritmo.</span><span style="color:var(--pink)" data-es="Su ritmo." data-en="Their pace.">Su ritmo.</span><span style="color:var(--lime)" data-es="Un marcador." data-en="One scoreboard.">Un marcador.</span></div>
+    <p data-es="Te invitaron a entrenar en DuoGym: cada quien con su plan y los dos ven cómo va el otro, en vivo." data-en="You've been invited to train on DuoGym: each with your own plan, and you both see how the other is doing, live.">Te invitaron a entrenar en DuoGym: cada quien con su plan y los dos ven cómo va el otro, en vivo.</p>
+    <div class="label" data-es="Código de tu duo" data-en="Your duo's code">Código de tu duo</div>
+    <div class="code" id="code"></div>
+    <button class="btn ghost" id="copy" data-es="Copiar código" data-en="Copy code">Copiar código</button>
+    <a class="btn primary" href="https://apps.apple.com/app/id6840480141" data-es="Descargar DuoGym" data-en="Get DuoGym">Descargar DuoGym</a>
+    <ol class="steps">
+      <li data-es="Descarga DuoGym y crea tu cuenta." data-en="Get DuoGym and create your account.">Descarga DuoGym y crea tu cuenta.</li>
+      <li data-es="Vuelve a abrir este enlace, o escribe el código al vincularte." data-en="Open this link again, or type the code when you pair.">Vuelve a abrir este enlace, o escribe el código al vincularte.</li>
+    </ol>
+  </main>
+  <script>
+    const code = (location.pathname.split('/').filter(Boolean).pop() || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    const en = !(navigator.language || '').toLowerCase().startsWith('es');
+    if (en) { document.documentElement.lang = 'en'; document.querySelectorAll('[data-en]').forEach(e => e.textContent = e.dataset.en); }
+    document.getElementById('code').innerHTML = (code.length === 6 ? code : '------').split('').map(c => `<b>${c}</b>`).join('');
+    document.getElementById('copy').onclick = async (event) => {
+      try { await navigator.clipboard.writeText(code); event.target.textContent = en ? 'Copied' : 'Copiado'; } catch (_) {}
+    };
+  </script>
+</body>
+</html>
