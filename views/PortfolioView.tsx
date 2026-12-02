@@ -17,7 +17,7 @@ const HERO_METRICS = [
   { value: '6', label: 'iOS apps of mine live on the App Store' },
   { value: '3.1M', label: 'active users on the retail app I shipped at IBM' },
   { value: '99.97%', label: 'crash-free sessions at that scale' },
-  { value: '99%', label: 'daily pass rate on 550+ native iOS tests, up from 30%' },
+  { value: '99%', label: 'daily pass rate on 600+ native iOS tests, up from 30%' },
 ];
 
 const OTHER_WORK = [
@@ -47,7 +47,7 @@ const FREE_TOOLS = [
 ];
 
 const STACK = [
-  { label: 'Languages', items: 'Swift, Objective-C, TypeScript, JavaScript, SQL, C#' },
+  { label: 'Languages', items: 'Swift, Objective-C, TypeScript, JavaScript, SQL, Bash, C#' },
   {
     label: 'iOS',
     items: 'SwiftUI, UIKit, Swift Concurrency, Combine, SwiftData, WidgetKit, watchOS, PassKit, StoreKit, CloudKit, App Attest, Metal, Vision, AVFoundation, APNs',
