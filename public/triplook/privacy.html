@@ -31,19 +31,26 @@
     <a class="back" href="/triplook/">← Triplook</a>
     <p class="eyebrow">Triplook</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: June 26, 2026</p>
+    <p class="updated">Last updated: December 30, 2026</p>
 
     <p>This Privacy Policy explains how Triplook ("we", "us", the "App") handles your information. We built Triplook to be private by default: most of your data stays on your device and in your personal iCloud account.</p>
 
     <h2>1. Information stored on your device and iCloud</h2>
     <ul>
       <li><strong>Trips, garments, outfits, and packing lists</strong> you create are stored locally on your device and synced through <strong>Apple iCloud (CloudKit)</strong> to your own private iCloud account. We do not have access to this data.</li>
-      <li><strong>Garment photos</strong> you capture are processed on your device (the background is removed locally) and stored in your private iCloud.</li>
+      <li><strong>Garment photos</strong> you capture are stored on your device and in your private iCloud. If you use an AI scan, the photo is also sent to our AI providers, as explained in section 2. Without scan credits, the background is removed on your device and the photo is not uploaded.</li>
       <li><strong>Lookbook photos</strong> (selfies of outfits you wore) are stored only on your device and your private iCloud. <strong>They are never uploaded to our servers or sent to any third party.</strong></li>
     </ul>
 
     <h2>2. Information processed by AI</h2>
-    <p>To label your garments and suggest outfits, the App sends the <strong>background-removed image of a garment</strong> and text attributes (such as weather and trip type) to our processing service, which relays them to our AI provider (<strong>Anthropic</strong>) to generate a response. These requests are used only to produce your outfit suggestions and are not used to identify you. We do not send your Lookbook selfies for AI processing.</p>
+    <p>When you run an <strong>AI scan</strong> on a garment, the App sends the photo you took of it to our processing service, which passes it to these providers and does not keep a copy:</p>
+    <ul>
+      <li><strong>fal.ai</strong> removes the background from the photo. When needed, it also removes a hanger or applies a fix you describe in the App.</li>
+      <li><strong>Anthropic</strong> receives the background-removed image and returns the garment's category, colors, warmth and similar labels.</li>
+    </ul>
+    <p>The photo is sent before its background is removed, so anything else visible in it is sent too. We recommend photographing only the garment.</p>
+    <p>When you ask for outfits, a capsule or a weekly plan, the App sends <strong>text only</strong> to Anthropic: your garments' labels, dates, weather, trip type or occasion, and your optional style preference.</p>
+    <p>We use these requests only to produce your results, not to identify you. <strong>Your Lookbook selfies are never sent for AI processing.</strong></p>
 
     <h2>3. Location</h2>
     <p>Location access is <strong>optional</strong>. By default you search for your destination manually. If you choose "use my location", we use your approximate location only to detect your current city and its weather. Weather data is provided by <strong>Apple Weather</strong> (WeatherKit).</p>
