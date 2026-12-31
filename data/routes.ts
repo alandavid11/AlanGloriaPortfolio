@@ -6,7 +6,7 @@ export const VIEW_ROUTES: Record<ViewState, RouteSeo> = {
     path: '/',
     title: 'Alan Gloria | Forward Deployed Engineer & Senior iOS Engineer',
     description:
-      'Forward Deployed Engineer and Senior iOS Engineer. Founder of WalletMe + POSMe, a point of sale and Wallet loyalty platform live with businesses in Mexico, ScreenshotPunch, an AI SaaS, and seven iOS apps on the App Store: DuoGym, Raro, Triplook, WoRD, RemainingWeeks, POSMe and POSMe Caja.',
+      'Forward Deployed Engineer and Senior iOS Engineer. Founder of WalletMe + POSMe, a point of sale and Wallet loyalty platform live with businesses in Mexico. Also the maker of ScreenshotPunch, an AI web app, and seven iOS apps on the App Store: DuoGym, Raro, Triplook, WoRD, RemainingWeeks, POSMe and POSMe Caja.',
   },
   'walletme-detail': {
     path: '/apps/walletme',

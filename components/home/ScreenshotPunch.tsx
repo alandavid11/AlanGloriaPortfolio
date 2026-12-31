@@ -32,7 +32,7 @@ export const ScreenshotPunch: React.FC = () => (
       <div className="min-w-0">
         <div className="flex items-center gap-3 mb-6">
           <img src="/screenshotpunch-icon.webp" alt="" className="w-11 h-11 rounded-[0.8rem] ring-1 ring-white/10" />
-          <p className="eyebrow punch-accent">AI SaaS · Solo founder · Live</p>
+          <p className="eyebrow punch-accent">Web app · AI · Live</p>
         </div>
         <h3 className="text-4xl sm:text-5xl font-semibold tracking-[-0.045em] leading-[0.95] text-zinc-50">
           ScreenshotPunch

@@ -162,7 +162,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
         <SectionHead
           eyebrow="Selected work"
           title="Products I built and run."
-          lead="Everything here is live: a platform with paying businesses, an AI SaaS and five apps on the App Store, each designed, engineered and shipped by me."
+          lead="Everything here is live: a platform with paying businesses, an AI web app and five apps on the App Store, each designed, engineered and shipped by me."
         />
         <Flagship onOpenCaseStudy={onNavigateToWalletMe} />
         <div className="mt-4">
