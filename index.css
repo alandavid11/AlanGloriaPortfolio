@@ -854,6 +854,46 @@ p {
   opacity: 1;
 }
 
+/* ---------- Home: ScreenshotPunch ---------- */
+.punch {
+  position: relative;
+  border-radius: 2.25rem;
+  background:
+    radial-gradient(50% 60% at 100% 0%, rgba(255, 214, 10, 0.1), transparent 70%),
+    #0c0e12;
+  border: 1px solid rgba(255, 214, 10, 0.18);
+}
+.punch-accent {
+  color: #ffd60a;
+}
+.btn-punch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0c0e12;
+  background: #ffd60a;
+  transition: transform 0.3s var(--ease-out), filter 0.3s var(--ease-out);
+}
+.btn-punch:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+.punch-shot {
+  width: 100%;
+  height: auto;
+  border-radius: clamp(0.5rem, 1.6vw, 1.1rem);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9);
+}
+.punch-shot-before {
+  width: 78%;
+  justify-self: center;
+  opacity: 0.8;
+}
+
 /* ---------- Home: app cards ---------- */
 .app-card {
   --app-rgb: 255, 255, 255;

@@ -4,6 +4,7 @@ import { ArrowUpRight, FileText, Mail, MapPin } from 'lucide-react';
 import { ExperienceCard } from '../components/ExperienceCard';
 import { HeroPhone } from '../components/home/HeroPhone';
 import { Flagship } from '../components/home/Flagship';
+import { ScreenshotPunch } from '../components/home/ScreenshotPunch';
 import { AppShowcase, CaseStudyView } from '../components/home/AppShowcase';
 import { Reveal, SectionHead } from '../components/home/Section';
 import { experienceData } from '../data/experience';
@@ -53,8 +54,8 @@ const STACK = [
     items: 'SwiftUI, UIKit, Swift Concurrency, Combine, SwiftData, WidgetKit, watchOS, PassKit, StoreKit, CloudKit, App Attest, Metal, Vision, AVFoundation, APNs',
   },
   { label: 'Testing, CI/CD', items: 'XCTest, XCUITest, Swift Testing, Appium, GitHub Actions, Fastlane, TestRail, TestFlight' },
-  { label: 'Web, backend', items: 'React, Next.js, Supabase (PostgreSQL, RLS, Edge Functions), SQLite, Tauri (Rust), Cloudflare Workers, Stripe' },
-  { label: 'AI', items: 'Claude API (structured outputs, Batch API, prompt caching), Claude Code, GitHub Copilot, Gemini CLI' },
+  { label: 'Web, backend', items: 'React, Next.js, Supabase (PostgreSQL, RLS, Edge Functions), SQLite, Tauri (Rust), Cloudflare (Workers, Workflows, D1, R2), Stripe' },
+  { label: 'AI', items: 'Claude API (structured outputs, Batch API, prompt caching), MCP servers, Claude Code, GitHub Copilot, Gemini CLI' },
   { label: 'Practices', items: 'Verification and validation (V&V), offline-first architecture, Clean Architecture, MVVM' },
 ];
 
@@ -158,9 +159,12 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
         <SectionHead
           eyebrow="Selected work"
           title="Products I built and run."
-          lead="Everything here is live: a platform with paying businesses and four apps on the App Store, each designed, engineered and shipped by me."
+          lead="Everything here is live: a platform with paying businesses, an AI SaaS and four apps on the App Store, each designed, engineered and shipped by me."
         />
         <Flagship onOpenCaseStudy={onNavigateToWalletMe} />
+        <div className="mt-4">
+          <ScreenshotPunch />
+        </div>
         <div className="mt-4">
           <AppShowcase onOpen={(view) => openCaseStudy[view]()} />
         </div>
