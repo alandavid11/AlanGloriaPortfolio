@@ -1,4 +1,4 @@
-export type CaseStudyView = 'raro-detail' | 'triplook-detail' | 'app-detail' | 'remainingweeks-detail';
+export type CaseStudyView = 'duogym-detail' | 'raro-detail' | 'triplook-detail' | 'app-detail' | 'remainingweeks-detail';
 
 export interface AppProduct {
   anchorId: string;
@@ -19,6 +19,21 @@ export interface AppProduct {
 }
 
 export const APPS: AppProduct[] = [
+  {
+    anchorId: 'project-duogym',
+    name: 'DuoGym',
+    status: 'App Store · v1.3',
+    tagline: 'A gym tracker built for two.',
+    hook: 'Live turn-by-turn workouts across iPhone, Apple Watch and the Dynamic Island, 132 exercises in 3D painted by a Metal shader, and an AI coach on Supabase.',
+    stack: ['SwiftUI', 'Metal', 'watchOS', 'Supabase', 'Claude API'],
+    rgb: '111, 151, 255',
+    icon: '/duogym-icon.webp',
+    shots: ['/duogym-gym-dark.webp', '/duogym-gym.webp', '/duogym-medals.webp'],
+    appStoreUrl: 'https://apps.apple.com/us/app/duogym-couples-gym-workout/id6840480141',
+    website: 'https://duogym.app',
+    caseStudy: 'duogym-detail',
+    screen: '/duogym-gym.webp',
+  },
   {
     anchorId: 'project-raro',
     name: 'RARO',

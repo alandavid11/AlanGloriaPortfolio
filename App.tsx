@@ -19,6 +19,9 @@ const TriplookDetailView = React.lazy(() =>
 const WalletMeDetailView = React.lazy(() =>
   import('./views/WalletMeDetailView').then((m) => ({ default: m.WalletMeDetailView }))
 );
+const DuoGymDetailView = React.lazy(() =>
+  import('./views/DuoGymDetailView').then((m) => ({ default: m.DuoGymDetailView }))
+);
 const RaroDetailView = React.lazy(() =>
   import('./views/RaroDetailView').then((m) => ({ default: m.RaroDetailView }))
 );
@@ -84,6 +87,7 @@ function App() {
               onNavigateToTriplook={() => navigate('triplook-detail')}
               onNavigateToRaro={() => navigate('raro-detail')}
               onNavigateToWalletMe={() => navigate('walletme-detail')}
+              onNavigateToDuoGym={() => navigate('duogym-detail')}
             />
           ) : currentView === 'app-detail' ? (
             <AppDetailView onBack={goBack} />
@@ -91,6 +95,8 @@ function App() {
             <TriplookDetailView onBack={goBack} />
           ) : currentView === 'walletme-detail' ? (
             <WalletMeDetailView onBack={goBack} />
+          ) : currentView === 'duogym-detail' ? (
+            <DuoGymDetailView onBack={goBack} />
           ) : currentView === 'raro-detail' ? (
             <RaroDetailView onBack={goBack} />
           ) : (

@@ -29,6 +29,14 @@ const APP_ITEMS = [
     activeRing: 'ring-violet-400/50',
   },
   {
+    id: 'duogym',
+    label: 'DuoGym',
+    icon: '/duogym-icon.webp',
+    alt: 'DuoGym app icon',
+    view: 'duogym-detail' as const,
+    activeRing: 'ring-[#6FE3F7]/50',
+  },
+  {
     id: 'raro',
     label: 'Raro',
     icon: '/raro-icon.webp',

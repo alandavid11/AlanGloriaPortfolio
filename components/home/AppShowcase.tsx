@@ -6,10 +6,10 @@ import { APPS, AppProduct, CaseStudyView } from '../../data/apps';
 
 export type { CaseStudyView };
 
-const AppCard: React.FC<{ app: AppProduct; onOpen: () => void }> = ({ app, onOpen }) => (
+const AppCard: React.FC<{ app: AppProduct; wide: boolean; onOpen: () => void }> = ({ app, wide, onOpen }) => (
   <article
     id={app.anchorId}
-    className="app-card scroll-mt-24 flex flex-col"
+    className={`app-card scroll-mt-24 flex flex-col ${wide ? 'app-card-wide' : ''}`}
     style={{ '--app-rgb': app.rgb } as React.CSSProperties}
   >
     <RouteLink view={app.caseStudy} onNavigate={onOpen} className="app-stage" aria-label={`Open the ${app.name} case study`}>
@@ -35,7 +35,7 @@ const AppCard: React.FC<{ app: AppProduct; onOpen: () => void }> = ({ app, onOpe
         <a className="app-link" href={app.appStoreUrl} target="_blank" rel="noreferrer">
           App Store <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
-        <a className="app-link" href={app.website}>
+        <a className="app-link" href={app.website} {...(app.website.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}>
           Website <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </div>
@@ -45,10 +45,14 @@ const AppCard: React.FC<{ app: AppProduct; onOpen: () => void }> = ({ app, onOpe
 
 export const AppShowcase: React.FC<{ onOpen: (view: CaseStudyView) => void }> = ({ onOpen }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {APPS.map((app, i) => (
-      <Reveal key={app.anchorId} delay={(i % 2) * 0.06} className="flex">
-        <AppCard app={app} onOpen={() => onOpen(app.caseStudy)} />
-      </Reveal>
-    ))}
+    {APPS.map((app, i) => {
+      // With an odd count the first card takes the full row, so none is left alone at the end.
+      const wide = i === 0 && APPS.length % 2 === 1;
+      return (
+        <Reveal key={app.anchorId} delay={(i % 2) * 0.06} className={`flex ${wide ? 'md:col-span-2' : ''}`}>
+          <AppCard app={app} wide={wide} onOpen={() => onOpen(app.caseStudy)} />
+        </Reveal>
+      );
+    })}
   </div>
 );

@@ -15,7 +15,7 @@ const GITHUB = 'https://github.com/alandavid11';
 const RESUME = '/Alan-Gloria-CV.pdf';
 
 const HERO_METRICS = [
-  { value: '6', label: 'iOS apps of mine live on the App Store' },
+  { value: '7', label: 'iOS apps of mine live on the App Store' },
   { value: '3.1M', label: 'active users on the retail app I shipped at IBM' },
   { value: '99.97%', label: 'crash-free sessions at that scale' },
   { value: '99%', label: 'daily pass rate on 600+ native iOS tests, up from 30%' },
@@ -51,7 +51,7 @@ const STACK = [
   { label: 'Languages', items: 'Swift, Objective-C, TypeScript, JavaScript, SQL, Bash, C#' },
   {
     label: 'iOS',
-    items: 'SwiftUI, UIKit, Swift Concurrency, Combine, SwiftData, WidgetKit, watchOS, PassKit, StoreKit, CloudKit, App Attest, Metal, Vision, AVFoundation, APNs',
+    items: 'SwiftUI, UIKit, Swift Concurrency, Combine, SwiftData, WidgetKit, ActivityKit, HealthKit, watchOS, PassKit, StoreKit, CloudKit, App Attest, Metal, Vision, AVFoundation, APNs',
   },
   { label: 'Testing, CI/CD', items: 'XCTest, XCUITest, Swift Testing, Appium, GitHub Actions, Fastlane, TestRail, TestFlight' },
   { label: 'Web, backend', items: 'React, Next.js, Supabase (PostgreSQL, RLS, Edge Functions), SQLite, Tauri (Rust), Cloudflare (Workers, Workflows, D1, R2), Stripe' },
@@ -79,6 +79,7 @@ interface PortfolioViewProps {
   onNavigateToTriplook: () => void;
   onNavigateToRaro: () => void;
   onNavigateToWalletMe: () => void;
+  onNavigateToDuoGym: () => void;
 }
 
 export const PortfolioView: React.FC<PortfolioViewProps> = ({
@@ -87,9 +88,11 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
   onNavigateToTriplook,
   onNavigateToRaro,
   onNavigateToWalletMe,
+  onNavigateToDuoGym,
 }) => {
   const reduceMotion = useReducedMotion();
   const openCaseStudy: Record<CaseStudyView, () => void> = {
+    'duogym-detail': onNavigateToDuoGym,
     'raro-detail': onNavigateToRaro,
     'triplook-detail': onNavigateToTriplook,
     'app-detail': onNavigateToApp,
@@ -121,7 +124,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
                 WalletMe + POSMe
               </a>
               , a point of sale running in real stores, and I deploy it with each owner myself. Before and alongside
-              it: native iOS for a clinical-grade medical device and a 3.1M-user retail app, plus six apps on the App
+              it: native iOS for a clinical-grade medical device and a 3.1M-user retail app, plus seven apps on the App
               Store.
             </p>
             <div className="flex flex-wrap items-center gap-2 mt-8">
@@ -159,7 +162,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
         <SectionHead
           eyebrow="Selected work"
           title="Products I built and run."
-          lead="Everything here is live: a platform with paying businesses, an AI SaaS and four apps on the App Store, each designed, engineered and shipped by me."
+          lead="Everything here is live: a platform with paying businesses, an AI SaaS and five apps on the App Store, each designed, engineered and shipped by me."
         />
         <Flagship onOpenCaseStudy={onNavigateToWalletMe} />
         <div className="mt-4">

@@ -6,13 +6,19 @@ export const VIEW_ROUTES: Record<ViewState, RouteSeo> = {
     path: '/',
     title: 'Alan Gloria | Forward Deployed Engineer & Senior iOS Engineer',
     description:
-      'Forward Deployed Engineer and Senior iOS Engineer. Founder of WalletMe + POSMe, a point of sale and Wallet loyalty platform live with businesses in Mexico, plus six iOS apps on the App Store: Raro, Triplook, WoRD, RemainingWeeks, POSMe and POSMe Caja.',
+      'Forward Deployed Engineer and Senior iOS Engineer. Founder of WalletMe + POSMe, a point of sale and Wallet loyalty platform live with businesses in Mexico, ScreenshotPunch, an AI SaaS, and seven iOS apps on the App Store: DuoGym, Raro, Triplook, WoRD, RemainingWeeks, POSMe and POSMe Caja.',
   },
   'walletme-detail': {
     path: '/apps/walletme',
     title: 'WalletMe + POSMe case study: point of sale and Wallet loyalty | Alan Gloria',
     description:
       'How I built WalletMe + POSMe solo: Apple Wallet and Google Wallet loyalty passes, signed NFC taps, an offline-first point of sale on Windows, Android and iPad, CFDI 4.0 invoicing, and a SwiftUI owner app.',
+  },
+  'duogym-detail': {
+    path: '/apps/duogym',
+    title: 'DuoGym case study: a gym tracker for two on iPhone and Apple Watch | Alan Gloria',
+    description:
+      'How I built DuoGym solo: live partner workouts over Supabase Realtime, Live Activities and Apple Watch, 132 3D exercises painted by a Metal shader, and an AI coach on the Claude API.',
   },
   'raro-detail': {
     path: '/apps/raro',
