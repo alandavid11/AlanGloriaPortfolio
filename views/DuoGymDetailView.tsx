@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, Download } from 'lucide-react';
+import { ClipLab } from '../components/ClipLab';
 import { ScreenshotGallery, ScreenshotItem } from '../components/ScreenshotGallery';
 
 // DuoGym's two lines: blue is you, aqua is your partner.
@@ -107,6 +108,7 @@ export const DuoGymDetailView: React.FC<{ onBack: () => void }> = ({ onBack }) =
         <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-8 items-center mb-10 md:mb-12">
           <img
             src="/duogym-icon.webp"
+            style={{ viewTransitionName: 'icon-duogym-detail' }}
             alt="DuoGym app icon"
             className="w-24 h-24 md:w-28 md:h-28 rounded-[1.6rem] shadow-lg shadow-black/40"
           />
@@ -151,30 +153,7 @@ export const DuoGymDetailView: React.FC<{ onBack: () => void }> = ({ onBack }) =
                 and the color channels mark which muscles work, which ones help and where the shadow falls. A Metal
                 shader paints each frame on the device. The clips come from my own three.js and ffmpeg pipeline.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <figure className="m-0">
-                  <img
-                    src="/duogym-clip-raw.webp"
-                    alt="Raw frame of the squat clip: purple main muscles, pink helping muscles and a green shadow"
-                    className="w-full rounded-2xl border border-white/10"
-                    loading="lazy"
-                  />
-                  <figcaption className="mt-2 text-xs" style={{ color: MUTED }}>
-                    What the video stores
-                  </figcaption>
-                </figure>
-                <figure className="m-0">
-                  <img
-                    src="/duogym-clip-painted.webp"
-                    alt="The same squat in the app: blue main muscles, aqua helping muscles and a soft gray shadow"
-                    className="w-full rounded-2xl border border-white/10"
-                    loading="lazy"
-                  />
-                  <figcaption className="mt-2 text-xs" style={{ color: MUTED }}>
-                    What the shader paints in the default theme
-                  </figcaption>
-                </figure>
-              </div>
+              <ClipLab />
             </section>
 
             <section className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">

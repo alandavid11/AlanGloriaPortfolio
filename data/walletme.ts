@@ -30,13 +30,15 @@ export type EcosystemTile = {
   title: string;
   detail: string;
   layout: 'hero' | 'tall' | 'square' | 'wide';
-} & ({ kind: 'image'; src: string; alt: string; fit?: 'cover' | 'phone' } | { kind: 'passes' });
+} & ({ kind: 'image'; src: string; width: number; small: string; alt: string; fit?: 'cover' | 'phone' } | { kind: 'passes' });
 
 export const ECOSYSTEM_TILES: EcosystemTile[] = [
   {
     kind: 'image',
     layout: 'hero',
     src: '/posme-01-caja.webp',
+    width: 1280,
+    small: '/posme-01-caja-720.webp',
     alt: 'POSMe register running at a café counter',
     title: 'POSMe register',
     detail: 'Windows, Android tablets and iPad, with POSMe Caja on the App Store. One TypeScript core on Tauri 2 and Rust that keeps selling without internet.',
@@ -46,6 +48,8 @@ export const ECOSYSTEM_TILES: EcosystemTile[] = [
     layout: 'tall',
     fit: 'phone',
     src: '/posme-iphone-inicio.webp',
+    width: 660,
+    small: '/posme-iphone-inicio-440.webp',
     alt: 'POSMe for iPhone home with today versus last week',
     title: 'POSMe for iPhone',
     detail: 'SwiftUI owner app on the App Store.',
@@ -60,6 +64,8 @@ export const ECOSYSTEM_TILES: EcosystemTile[] = [
     kind: 'image',
     layout: 'square',
     src: '/walletme-07-tag.webp',
+    width: 1280,
+    small: '/walletme-07-tag-720.webp',
     alt: 'Cashier tapping a WalletMe NFC tag to a customer phone',
     title: 'Tap to stamp',
     detail: 'Signed NFC taps, verified server-side.',
@@ -68,6 +74,8 @@ export const ECOSYSTEM_TILES: EcosystemTile[] = [
     kind: 'image',
     layout: 'wide',
     src: '/posme-04-factura.webp',
+    width: 1600,
+    small: '/posme-04-factura-720.webp',
     alt: 'POSMe CFDI 4.0 e-invoicing from the register',
     title: 'CFDI 4.0 invoicing',
     detail: 'Global invoices, cancellations and self-invoicing from a QR on the ticket.',
@@ -76,6 +84,8 @@ export const ECOSYSTEM_TILES: EcosystemTile[] = [
     kind: 'image',
     layout: 'wide',
     src: '/posme-03-inventario.webp',
+    width: 1600,
+    small: '/posme-03-inventario-720.webp',
     alt: 'POSMe inventory with recipes, costs and low-stock alerts',
     title: 'Inventory and costs',
     detail: 'Recipes that deduct ingredients on every sale, alerts and a supplier shopping list.',

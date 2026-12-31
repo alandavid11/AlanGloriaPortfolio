@@ -1,6 +1,7 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { Reveal } from './Section';
+import { Reveal, skipReveals } from './Section';
 
 const WEBSITE = 'https://screenshotpunch.com';
 const PLUGIN_REPO = 'https://github.com/alandavid11/screenshotpunch';
@@ -26,7 +27,22 @@ const POSTERS = [
   { src: '/screenshotpunch-03.webp', alt: 'Finished App Store screenshot with the headline Better with friends' },
 ];
 
-export const ScreenshotPunch: React.FC = () => (
+// The capture takes the punch and the finished posters are dealt out from behind it.
+const capture = { still: { scale: 1 }, punch: { scale: [1, 0.9, 1.03, 1], transition: { duration: 0.5, delay: 0.35 } } };
+const poster = {
+  still: (i: number) => ({ x: `${(i + 1) * -106}%`, scale: 0.7, rotate: -7, opacity: 0 }),
+  punch: (i: number) => ({
+    x: '0%',
+    scale: 1,
+    rotate: 0,
+    opacity: 1,
+    transition: { type: 'spring' as const, stiffness: 170, damping: 19, delay: 0.55 + i * 0.13, opacity: { duration: 0.12, delay: 0.55 + i * 0.13 } },
+  }),
+};
+
+export const ScreenshotPunch: React.FC = () => {
+  const still = useReducedMotion() || skipReveals.current;
+  return (
   <article id="project-screenshotpunch" className="punch scroll-mt-24 p-5 sm:p-8 md:p-12">
     <Reveal className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-10 lg:gap-14 items-center">
       <div className="min-w-0">
@@ -58,18 +74,33 @@ export const ScreenshotPunch: React.FC = () => (
       </div>
 
       <figure className="m-0 min-w-0">
-        <div className="grid grid-cols-4 gap-2 sm:gap-3 items-end">
-          <img
+        <motion.div
+          className="grid grid-cols-4 gap-2 sm:gap-3 items-end"
+          initial={still ? false : 'still'}
+          whileInView="punch"
+          viewport={{ once: true, amount: 0.6 }}
+        >
+          <motion.img
+            variants={still ? undefined : capture}
             src="/screenshotpunch-capture.webp"
             alt="Plain capture of a habit tracker, before"
-            className="punch-shot punch-shot-before"
+            className="punch-shot punch-shot-before relative z-10"
             loading="lazy"
             decoding="async"
           />
-          {POSTERS.map((poster) => (
-            <img key={poster.src} src={poster.src} alt={poster.alt} className="punch-shot" loading="lazy" decoding="async" />
+          {POSTERS.map((shot, i) => (
+            <motion.img
+              key={shot.src}
+              custom={i}
+              variants={still ? undefined : poster}
+              src={shot.src}
+              alt={shot.alt}
+              className="punch-shot"
+              loading="lazy"
+              decoding="async"
+            />
           ))}
-        </div>
+        </motion.div>
         <figcaption className="mt-3 grid grid-cols-4 gap-2 sm:gap-3 text-xs text-zinc-500">
           <span className="text-center">Capture in</span>
           <span className="col-span-3">Finished set out. Streaky is a demo app, made for this example.</span>
@@ -86,4 +117,5 @@ export const ScreenshotPunch: React.FC = () => (
       ))}
     </Reveal>
   </article>
-);
+  );
+};

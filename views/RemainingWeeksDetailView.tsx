@@ -140,6 +140,7 @@ export const RemainingWeeksDetailView: React.FC<RemainingWeeksDetailViewProps> =
         <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-8 items-center mb-10 md:mb-12">
           <img
             src="/remainingweeks-icon.webp"
+            style={{ viewTransitionName: 'icon-remainingweeks-detail' }}
             alt="RemainingWeeks app icon"
             className="w-24 h-24 md:w-28 md:h-28 rounded-[1.6rem] border border-black/[0.08] shadow-lg shadow-black/10"
           />

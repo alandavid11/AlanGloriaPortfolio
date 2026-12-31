@@ -139,6 +139,7 @@ export const RaroDetailView: React.FC<RaroDetailViewProps> = ({ onBack }) => {
         <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-8 items-center mb-10 md:mb-12">
           <img
             src="/raro-icon.webp"
+            style={{ viewTransitionName: 'icon-raro-detail' }}
             alt="Raro app icon"
             className="w-24 h-24 md:w-28 md:h-28 rounded-[1.6rem] border border-white/10 shadow-lg shadow-black/40"
           />

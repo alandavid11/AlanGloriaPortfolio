@@ -183,6 +183,7 @@ export const Dock: React.FC<DockProps> = ({ currentView, setView }) => {
   return (
     <nav
       className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-max max-w-[94vw]"
+      style={{ viewTransitionName: 'dock' }}
       aria-label="Section navigation"
     >
       <div className="liquid-glass dock-pulse dock-scroll relative flex items-center gap-0.5 px-1.5 py-1.5 rounded-full overflow-x-auto shadow-xl shadow-black/40 border border-white/[0.08]">

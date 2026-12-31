@@ -134,7 +134,7 @@ export const HeroPhone: React.FC = () => {
               <ul className="hp-grid">
                 {LAUNCHER.map((app, i) => (
                   <li key={app.id}>
-                    <button type="button" className="hp-app" onClick={() => openApp(i)} aria-label={`Open ${app.name}`}>
+                    <button type="button" className="hp-app" onClick={() => openApp(i)} aria-label={`Open ${app.label}`}>
                       <span className="hp-icon-slot">
                         {!(phase === 'open' && i === index) && (
                           <motion.img

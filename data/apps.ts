@@ -53,7 +53,7 @@ export const APPS: AppProduct[] = [
   {
     anchorId: 'project-word',
     name: 'WoRD',
-    status: 'App Store · 4.4★',
+    status: 'App Store · 4.6★',
     tagline: 'A speed reading trainer with an arcade inside.',
     hook: 'A CADisplayLink RSVP engine, a Game Center league, widgets and RevenueCat subscriptions.',
     stack: ['SwiftUI', 'WidgetKit', 'Game Center', 'RevenueCat'],

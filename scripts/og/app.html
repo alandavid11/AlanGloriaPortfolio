@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Share image of one app: app.html#duogym. Rendered by render.sh. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #09090b; }
+  .og {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    font-family: 'Outfit', system-ui, sans-serif; color: #fafafa;
+    background: radial-gradient(46% 80% at 86% 60%, rgba(var(--rgb), 0.2), transparent 72%), #09090b;
+  }
+  .og::before {
+    content: ''; position: absolute; inset: 0; opacity: 0.5;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 14px 14px; mask-image: linear-gradient(90deg, #000, transparent 70%);
+  }
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 590px; display: flex; flex-direction: column; justify-content: center; }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .head img { width: 60px; height: 60px; border-radius: 15px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); background: #0b0b0f; }
+  .head img + img { margin-left: -26px; box-shadow: 0 0 0 3px #09090b; }
+  .head p { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--rgb)); }
+  h1 { margin-top: 30px; font-size: 66px; line-height: 1; font-weight: 700; letter-spacing: -0.045em; text-wrap: balance; }
+  .sub { margin-top: 24px; font-size: 27px; line-height: 1.34; color: #a1a1aa; text-wrap: pretty; }
+  .by { margin-top: 34px; font-size: 20px; font-weight: 500; color: #d4d4d8; }
+  .by i { font-style: normal; color: #52525b; padding: 0 8px; }
+  .phone {
+    position: absolute; aspect-ratio: 9 / 19.5; padding: 8px;
+    background: linear-gradient(150deg, #3a3a42, #121216 45%, #26262c);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 80px -24px rgba(0, 0, 0, 0.9);
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .front { width: 278px; left: 726px; top: 58px; border-radius: 47px; z-index: 2; transform: rotate(-2deg); }
+  .front img { border-radius: 39px; }
+  .back { width: 236px; left: 950px; top: 150px; border-radius: 40px; transform: rotate(7deg); opacity: 0.94; }
+  .back img { border-radius: 32px; }
+  .alone .front { left: 806px; transform: rotate(3deg); }
+</style>
+</head>
+<body>
+<div class="og"></div>
+<script>
+  const APPS = {
+    duogym: {
+      rgb: '111, 151, 255', icons: ['duogym-icon'], label: 'DuoGym · iPhone and Apple Watch', title: 'A gym tracker built for two.',
+      sub: 'Live partner workouts, 132 exercises in 3D painted by a Metal shader, and an AI coach.', phones: ['duogym-gym', 'duogym-gym-dark'],
+    },
+    walletme: {
+      rgb: '167, 139, 250', icons: ['posme-icon', 'walletme-icon'], label: 'WalletMe + POSMe', title: 'A point of sale with loyalty built in.',
+      sub: 'Offline-first registers, Apple and Google Wallet passes, and an owner app. Live in real stores in Mexico.', phones: ['posme-iphone-inicio', 'posme-iphone-ventas'],
+    },
+    raro: {
+      rgb: '220, 192, 138', icons: ['raro-icon'], label: 'Raro · on the App Store', title: 'Collect real places as trading cards.',
+      sub: 'Server-side rarity, App Attest anti-cheat, on-device Vision grading and Metal foils.', phones: ['raro-app-home'],
+    },
+    word: {
+      rgb: '251, 113, 133', icons: ['word-icon'], label: 'WoRD · 4.6★ on the App Store', title: 'Read faster. Think sharper.',
+      sub: 'One word at a time, at your pace. 720 stories in 4 languages, reading plans, stats and widgets.', phones: ['word-01-home'],
+    },
+  };
+  const app = APPS[location.hash.slice(1)];
+  const img = (name) => `<img src="../../public/${name}.webp" alt="" />`;
+  const og = document.querySelector('.og');
+  og.style.setProperty('--rgb', app.rgb);
+  og.classList.toggle('alone', app.phones.length === 1);
+  og.innerHTML = `<div class="copy"><div class="head">${app.icons.map(img).join('')}<p>${app.label}</p></div><h1>${app.title}</h1><p class="sub">${app.sub}</p><p class="by">Built by Alan Gloria<i>·</i>alangloria.com</p></div>
+    ${app.phones.map((phone, i) => `<div class="phone ${i ? 'back' : 'front'}">${img(phone)}</div>`).join('')}`;
+</script>
+</body>
+</html>

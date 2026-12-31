@@ -113,46 +113,25 @@
     <noscript>
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     </noscript>
-    <style>
-      /* Pre-hydration hero: paints before the JS bundle so FCP fires early. */
-      .boot-hero {
-        max-width: 80rem;
-        margin: 0 auto;
-        padding: 2.75rem 1.25rem 0;
-        font-family: 'Outfit', system-ui, sans-serif;
-      }
-      .boot-kicker {
-        margin: 0 0 1.1rem;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 10px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #7f7f8a;
-      }
-      .boot-name {
-        margin: 0;
-        font-size: clamp(2.25rem, 5vw, 3.35rem);
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.02;
-        color: #fafafa;
-      }
-      .boot-sub {
-        margin: 0.5rem 0 0;
-        font-size: clamp(1.4rem, 3vw, 1.875rem);
-        font-weight: 400;
-        color: #7f7f8a;
-      }
-    </style>
     <link rel="stylesheet" href="/index.css" />
   </head>
   <body>
     <div id="root">
-      <div class="boot-hero">
-        <p class="boot-kicker">Open to forward deployed and iOS roles</p>
-        <p class="boot-name">Alan Gloria</p>
-        <p class="boot-sub">Forward deployed and iOS engineer. I build products people use, and pay for.</p>
+      <!-- boot: what is read before the JavaScript arrives. On the home page, the same hero as views/PortfolioView.tsx, with the same classes, so nothing moves when React takes over. -->
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-28 pt-8 md:pt-14">
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-14 items-center xl:min-h-[640px]">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] mb-7">
+              <span class="status-dot"></span>
+              <span class="text-xs text-zinc-400">Open to forward deployed and iOS roles</span>
+            </div>
+            <h1 class="text-6xl sm:text-7xl font-semibold tracking-[-0.055em] leading-[0.9] text-zinc-50">Alan Gloria</h1>
+            <p class="mt-6 text-2xl sm:text-3xl tracking-[-0.03em] leading-tight text-zinc-400 max-w-[24ch]">Forward Deployed Engineer &amp; Senior iOS Engineer. I build products people use, and pay for.</p>
+            <p class="mt-6 text-base md:text-lg text-zinc-400 leading-relaxed max-w-[58ch]">I founded <span class="text-zinc-100">WalletMe + POSMe</span>, a point of sale running in real stores, and I deploy it with each owner myself. Before and alongside it: native iOS for a clinical-grade medical device and a 3.1M-user retail app, plus seven apps on the App Store.</p>
+          </div>
+        </div>
       </div>
+      <!-- /boot -->
     </div>
     <script type="module" src="/index.tsx"></script>
   </body>

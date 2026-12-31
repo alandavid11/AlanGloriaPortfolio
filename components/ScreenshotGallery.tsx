@@ -94,7 +94,7 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({
             <div
               className={`screenshot-frame overflow-hidden border border-white/10 bg-zinc-900 shadow-lg shadow-black/30 ${cfg.radius}`}
             >
-              <img src={item.src} alt={item.alt} className={cfg.image} loading="lazy" />
+              <img src={item.src} alt={item.alt} className={cfg.image} loading={idx < 3 ? 'eager' : 'lazy'} />
             </div>
             <figcaption className="mt-1.5 text-[10px] font-mono text-zinc-500 tracking-wide">
               {item.label}

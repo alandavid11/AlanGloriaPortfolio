@@ -142,9 +142,10 @@ export const WalletMeDetailView: React.FC<{ onBack: () => void }> = ({ onBack })
       >
         <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-8 items-center mb-12">
           <div className="flex -space-x-4">
-            <img src="/posme-icon.webp" alt="POSMe app icon" className="w-24 h-24 md:w-28 md:h-28 rounded-[1.6rem] ring-1 ring-white/10" />
+            <img src="/posme-icon.webp" style={{ viewTransitionName: 'icon-posme' }} alt="POSMe app icon" className="w-24 h-24 md:w-28 md:h-28 rounded-[1.6rem] ring-1 ring-white/10" />
             <img
               src="/walletme-icon.webp"
+              style={{ viewTransitionName: 'icon-walletme' }}
               alt="WalletMe logo"
               className="w-24 h-24 md:w-28 md:h-28 rounded-[1.6rem] ring-1 ring-white/10 bg-[#0B0B0F]"
             />

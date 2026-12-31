@@ -1,52 +1,68 @@
-import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Dock } from './components/Dock';
+import { skipReveals } from './components/home/Section';
 import { ViewState } from './types';
 import { applySeo } from './utils/seo';
 import { VIEW_ROUTES, viewFromPath } from './data/routes';
 
-const PortfolioView = React.lazy(() =>
-  import('./views/PortfolioView').then((m) => ({ default: m.PortfolioView }))
-);
-const AppDetailView = React.lazy(() =>
-  import('./views/AppDetailView').then((m) => ({ default: m.AppDetailView }))
-);
-const RemainingWeeksDetailView = React.lazy(() =>
-  import('./views/RemainingWeeksDetailView').then((m) => ({ default: m.RemainingWeeksDetailView }))
-);
-const TriplookDetailView = React.lazy(() =>
-  import('./views/TriplookDetailView').then((m) => ({ default: m.TriplookDetailView }))
-);
-const WalletMeDetailView = React.lazy(() =>
-  import('./views/WalletMeDetailView').then((m) => ({ default: m.WalletMeDetailView }))
-);
-const DuoGymDetailView = React.lazy(() =>
-  import('./views/DuoGymDetailView').then((m) => ({ default: m.DuoGymDetailView }))
-);
-const RaroDetailView = React.lazy(() =>
-  import('./views/RaroDetailView').then((m) => ({ default: m.RaroDetailView }))
-);
-
-function ViewFallback() {
-  return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-5 pb-28 pt-5 md:pt-8 animate-pulse min-h-[80dvh]">
-      <div className="h-48 rounded-2xl bg-white/[0.03] border border-white/[0.06]" />
-    </div>
-  );
+export interface ViewProps {
+  onNavigate: (view: ViewState) => void;
+  onBack: () => void;
 }
 
-function App() {
-  const [currentView, setCurrentView] = useState<ViewState>(() =>
-    viewFromPath(window.location.pathname)
-  );
+const LOADERS: Record<ViewState, () => Promise<React.ComponentType<ViewProps>>> = {
+  portfolio: () => import('./views/PortfolioView').then((m) => m.PortfolioView),
+  'app-detail': () => import('./views/AppDetailView').then((m) => m.AppDetailView),
+  'remainingweeks-detail': () => import('./views/RemainingWeeksDetailView').then((m) => m.RemainingWeeksDetailView),
+  'triplook-detail': () => import('./views/TriplookDetailView').then((m) => m.TriplookDetailView),
+  'walletme-detail': () => import('./views/WalletMeDetailView').then((m) => m.WalletMeDetailView),
+  'duogym-detail': () => import('./views/DuoGymDetailView').then((m) => m.DuoGymDetailView),
+  'raro-detail': () => import('./views/RaroDetailView').then((m) => m.RaroDetailView),
+};
 
-  const navigate = useCallback((view: ViewState) => {
-    setCurrentView(view);
-    const route = VIEW_ROUTES[view];
-    if (window.location.pathname.replace(/\/+$/, '') !== route.path.replace(/\/+$/, '')) {
-      window.history.pushState({ from: viewFromPath(window.location.pathname) }, '', route.path);
-    }
-    applySeo(route);
+const loaded: Partial<Record<ViewState, React.ComponentType<ViewProps>>> = {};
+
+/** Loads a view's code before it is shown, so no placeholder is ever painted in between. */
+export const loadView = async (view: ViewState) => {
+  loaded[view] ??= await LOADERS[view]();
+};
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function App() {
+  const [currentView, setCurrentView] = useState<ViewState>(() => viewFromPath(window.location.pathname));
+  const shown = useRef(currentView);
+  const homeScroll = useRef(0);
+
+  // Crossfades between views; an app's icon travels from its card to its case study and back.
+  const show = useCallback(async (view: ViewState) => {
+    if (view === shown.current) return;
+    if (shown.current === 'portfolio') homeScroll.current = window.scrollY;
+    shown.current = view;
+    applySeo(VIEW_ROUTES[view]);
+    await loadView(view);
+    if (shown.current !== view) return;
+    const update = () => {
+      skipReveals.current = true;
+      flushSync(() => setCurrentView(view));
+      window.scrollTo({ top: view === 'portfolio' ? homeScroll.current : 0, behavior: 'instant' });
+    };
+    if (document.startViewTransition && !reducedMotion()) document.startViewTransition(update);
+    else update();
   }, []);
+
+  const navigate = useCallback(
+    (view: ViewState) => {
+      const route = VIEW_ROUTES[view];
+      if (window.location.pathname.replace(/\/+$/, '') !== route.path.replace(/\/+$/, '')) {
+        window.history.scrollRestoration = 'manual'; // show() restores it, in step with the transition
+        window.history.pushState({ from: viewFromPath(window.location.pathname) }, '', route.path);
+      }
+      void show(view);
+    },
+    [show]
+  );
 
   // "Back to portfolio": if this case study was opened from the portfolio, pop that
   // entry instead of stacking a second one, so the browser's Back button stays sane.
@@ -61,16 +77,14 @@ function App() {
 
   useEffect(() => {
     applySeo(VIEW_ROUTES[viewFromPath(window.location.pathname)]);
-
-    const handlePopState = () => {
-      const view = viewFromPath(window.location.pathname);
-      setCurrentView(view);
-      applySeo(VIEW_ROUTES[view]);
-    };
-
+    const handlePopState = () => void show(viewFromPath(window.location.pathname));
     window.addEventListener('popstate', handlePopState);
+    // The page is drawn by JavaScript, so a link like /#project-duogym has to be followed by hand.
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [show]);
+
+  const View = loaded[currentView]!;
 
   return (
     <div className="min-h-[100dvh] bg-[#09090b] text-zinc-50 antialiased">
@@ -79,30 +93,7 @@ function App() {
       <div className="grid-lines" aria-hidden />
 
       <main>
-        <Suspense fallback={<ViewFallback />}>
-          {currentView === 'portfolio' ? (
-            <PortfolioView
-              onNavigateToApp={() => navigate('app-detail')}
-              onNavigateToRemainingWeeks={() => navigate('remainingweeks-detail')}
-              onNavigateToTriplook={() => navigate('triplook-detail')}
-              onNavigateToRaro={() => navigate('raro-detail')}
-              onNavigateToWalletMe={() => navigate('walletme-detail')}
-              onNavigateToDuoGym={() => navigate('duogym-detail')}
-            />
-          ) : currentView === 'app-detail' ? (
-            <AppDetailView onBack={goBack} />
-          ) : currentView === 'triplook-detail' ? (
-            <TriplookDetailView onBack={goBack} />
-          ) : currentView === 'walletme-detail' ? (
-            <WalletMeDetailView onBack={goBack} />
-          ) : currentView === 'duogym-detail' ? (
-            <DuoGymDetailView onBack={goBack} />
-          ) : currentView === 'raro-detail' ? (
-            <RaroDetailView onBack={goBack} />
-          ) : (
-            <RemainingWeeksDetailView onBack={goBack} />
-          )}
-        </Suspense>
+        <View onNavigate={navigate} onBack={goBack} />
       </main>
 
       <Dock currentView={currentView} setView={navigate} />

@@ -24,9 +24,9 @@ const TileVisual: React.FC<{ tile: EcosystemTile }> = ({ tile }) => {
   if (tile.kind === 'passes') {
     return (
       <div className="absolute inset-0 flex items-start justify-center pt-5">
-        <img src="/walletme-pass-oro.webp" alt="" className="eco-pass -rotate-6 translate-x-6" loading="lazy" />
+        <img src="/walletme-pass-oro-320.webp" alt="" className="eco-pass -rotate-6 translate-x-6" loading="lazy" />
         <img
-          src="/walletme-pass-mopa.webp"
+          src="/walletme-pass-mopa-320.webp"
           alt="Loyalty pass with coffee-cup stamps in Apple Wallet"
           className="eco-pass rotate-3 -translate-x-6"
           loading="lazy"
@@ -37,11 +37,20 @@ const TileVisual: React.FC<{ tile: EcosystemTile }> = ({ tile }) => {
   if (tile.fit === 'phone') {
     return (
       <div className="absolute inset-0 flex justify-center pt-6">
-        <img src={tile.src} alt={tile.alt} className="eco-phone" loading="lazy" />
+        <img src={tile.small} alt={tile.alt} className="eco-phone" loading="lazy" />
       </div>
     );
   }
-  return <img src={tile.src} alt={tile.alt} className="absolute inset-0 w-full h-full object-cover object-top" loading="lazy" />;
+  return (
+    <img
+      src={tile.src}
+      srcSet={`${tile.small} 720w, ${tile.src} ${tile.width}w`}
+      sizes="(min-width: 768px) 600px, 92vw"
+      alt={tile.alt}
+      className="absolute inset-0 w-full h-full object-cover object-top"
+      loading="lazy"
+    />
+  );
 };
 
 export const Flagship: React.FC<{ onOpenCaseStudy: () => void }> = ({ onOpenCaseStudy }) => (
@@ -49,8 +58,8 @@ export const Flagship: React.FC<{ onOpenCaseStudy: () => void }> = ({ onOpenCase
     <Reveal>
       <div className="flex items-center gap-3 mb-6">
         <div className="flex -space-x-2.5 shrink-0">
-          <img src="/posme-icon.webp" alt="POSMe" className="w-11 h-11 rounded-[0.8rem] ring-1 ring-white/10" />
-          <img src="/walletme-icon.webp" alt="WalletMe" className="w-11 h-11 rounded-[0.8rem] ring-1 ring-white/10 bg-[#0B0B0F]" />
+          <img src="/posme-icon.webp" alt="POSMe" className="w-11 h-11 rounded-[0.8rem] ring-1 ring-white/10" style={{ viewTransitionName: 'icon-posme' }} />
+          <img src="/walletme-icon.webp" alt="WalletMe" className="w-11 h-11 rounded-[0.8rem] ring-1 ring-white/10 bg-[#0B0B0F]" style={{ viewTransitionName: 'icon-walletme' }} />
         </div>
         <p className="eyebrow text-violet-300/90">Flagship · Solo founder · Live in production</p>
       </div>

@@ -4,7 +4,8 @@ import { Reveal } from './Section';
 import { RouteLink } from '../RouteLink';
 import { APPS, AppProduct, CaseStudyView } from '../../data/apps';
 
-export type { CaseStudyView };
+/** The cards draw their screenshots at 180px at most, from the 400px copies. */
+const cardShot = (src: string) => src.replace('.webp', '-400.webp');
 
 const AppCard: React.FC<{ app: AppProduct; wide: boolean; onOpen: () => void }> = ({ app, wide, onOpen }) => (
   <article
@@ -13,13 +14,20 @@ const AppCard: React.FC<{ app: AppProduct; wide: boolean; onOpen: () => void }> 
     style={{ '--app-rgb': app.rgb } as React.CSSProperties}
   >
     <RouteLink view={app.caseStudy} onNavigate={onOpen} className="app-stage" aria-label={`Open the ${app.name} case study`}>
-      <img src={app.shots[0]} alt="" className="app-shot app-shot-left" loading="lazy" decoding="async" />
-      <img src={app.shots[2]} alt="" className="app-shot app-shot-right" loading="lazy" decoding="async" />
-      <img src={app.shots[1]} alt={`${app.name} screenshot`} className="app-shot app-shot-center" loading="lazy" decoding="async" />
+      <img src={cardShot(app.shots[0])} alt="" className="app-shot app-shot-left" loading="lazy" decoding="async" />
+      <img src={cardShot(app.shots[2])} alt="" className="app-shot app-shot-right" loading="lazy" decoding="async" />
+      <img src={cardShot(app.shots[1])} alt={`${app.name} screenshot`} className="app-shot app-shot-center" loading="lazy" decoding="async" />
     </RouteLink>
     <div className="p-5 md:p-6 flex flex-col flex-1">
       <div className="flex items-center gap-3">
-        <img src={app.icon} alt="" className="w-10 h-10 rounded-[0.7rem] ring-1 ring-white/10" />
+        <img
+          src={app.icon}
+          alt=""
+          width={40}
+          height={40}
+          className="w-10 h-10 rounded-[0.7rem] ring-1 ring-white/10"
+          style={{ viewTransitionName: `icon-${app.caseStudy}` }}
+        />
         <div className="min-w-0">
           <h3 className={`text-lg font-semibold text-zinc-50 leading-tight ${app.nameClass ?? ''}`}>{app.name}</h3>
           <p className="text-xs text-zinc-500">{app.status}</p>

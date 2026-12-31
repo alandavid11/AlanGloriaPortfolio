@@ -4,6 +4,10 @@ export interface RouteSeo {
   path: string;
   title: string;
   description: string;
+  /** Component that draws the route, so its code can be preloaded. */
+  chunk: string;
+  /** Share image, 1200 x 630. The home page's when missing. */
+  image?: string;
 }
 
 const setMeta = (selector: string, content: string) => {

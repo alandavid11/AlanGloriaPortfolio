@@ -3,6 +3,9 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+/** Set once a view has been opened: coming back shows the page as it was, without replaying its entrances. */
+export const skipReveals = { current: false };
+
 export const Reveal: React.FC<{ children: React.ReactNode; className?: string; delay?: number }> = ({
   children,
   className = '',
@@ -12,7 +15,7 @@ export const Reveal: React.FC<{ children: React.ReactNode; className?: string; d
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+      initial={reduceMotion || skipReveals.current ? false : { opacity: 0, y: 22 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6, ease: EASE, delay }}

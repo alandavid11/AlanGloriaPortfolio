@@ -1,13 +1,13 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, FileText, Mail, MapPin } from 'lucide-react';
 import { ExperienceCard } from '../components/ExperienceCard';
 import { HeroPhone } from '../components/home/HeroPhone';
 import { Flagship } from '../components/home/Flagship';
 import { ScreenshotPunch } from '../components/home/ScreenshotPunch';
-import { AppShowcase, CaseStudyView } from '../components/home/AppShowcase';
+import { AppShowcase } from '../components/home/AppShowcase';
 import { Reveal, SectionHead } from '../components/home/Section';
 import { experienceData } from '../data/experience';
+import type { ViewState } from '../types';
 
 const EMAIL = 'alangloriasilva@hotmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/alan-gloria/';
@@ -71,43 +71,14 @@ const EDUCATION = [
 ];
 
 const SECTION = 'scroll-mt-20 mb-24 md:mb-36';
-const EASE = [0.16, 1, 0.3, 1] as const;
 
-interface PortfolioViewProps {
-  onNavigateToApp: () => void;
-  onNavigateToRemainingWeeks: () => void;
-  onNavigateToTriplook: () => void;
-  onNavigateToRaro: () => void;
-  onNavigateToWalletMe: () => void;
-  onNavigateToDuoGym: () => void;
-}
-
-export const PortfolioView: React.FC<PortfolioViewProps> = ({
-  onNavigateToApp,
-  onNavigateToRemainingWeeks,
-  onNavigateToTriplook,
-  onNavigateToRaro,
-  onNavigateToWalletMe,
-  onNavigateToDuoGym,
-}) => {
-  const reduceMotion = useReducedMotion();
-  const openCaseStudy: Record<CaseStudyView, () => void> = {
-    'duogym-detail': onNavigateToDuoGym,
-    'raro-detail': onNavigateToRaro,
-    'triplook-detail': onNavigateToTriplook,
-    'app-detail': onNavigateToApp,
-    'remainingweeks-detail': onNavigateToRemainingWeeks,
-  };
-
+export const PortfolioView: React.FC<{ onNavigate: (view: ViewState) => void }> = ({ onNavigate }) => {
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-28 pt-8 md:pt-14">
       <section id="top" className={SECTION}>
+        {/* The text of this hero is also in index.html: change both. */}
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-14 items-center">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
+          <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] mb-7">
               <span className="status-dot" aria-hidden />
               <span className="text-xs text-zinc-400">Open to forward deployed and iOS roles</span>
@@ -144,7 +115,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
             <p className="mt-5 inline-flex items-center gap-1.5 text-sm text-zinc-500">
               <MapPin className="w-3.5 h-3.5" strokeWidth={1.75} /> Saltillo, Mexico · Remote · Spanish and English
             </p>
-          </motion.div>
+          </div>
           <HeroPhone />
         </div>
 
@@ -164,12 +135,12 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
           title="Products I built and run."
           lead="Everything here is live: a platform with paying businesses, an AI web app and five apps on the App Store, each designed, engineered and shipped by me."
         />
-        <Flagship onOpenCaseStudy={onNavigateToWalletMe} />
+        <Flagship onOpenCaseStudy={() => onNavigate('walletme-detail')} />
         <div className="mt-4">
           <ScreenshotPunch />
         </div>
         <div className="mt-4">
-          <AppShowcase onOpen={(view) => openCaseStudy[view]()} />
+          <AppShowcase onOpen={onNavigate} />
         </div>
 
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -291,7 +262,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
             </div>
           </div>
         </Reveal>
-        <p className="font-mono text-[11px] text-zinc-600 mt-8 text-center">© {new Date().getFullYear()} Alan Gloria</p>
+        <p className="font-mono text-[11px] text-zinc-500 mt-8 text-center">© {new Date().getFullYear()} Alan Gloria</p>
       </section>
     </div>
   );

@@ -84,7 +84,7 @@ const TECH_STACK = [
 ];
 
 const FACTS: [string, string][] = [
-  ['Rating', '4.4 / 5'],
+  ['Rating', '4.6 / 5'],
   ['Version', '1.7 — Arcade Update'],
   ['Bundle', 'com.Producciones4D.WoRD'],
   ['Category', 'Education'],
@@ -276,10 +276,10 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({ onBack }) => {
               src="/word-icon.webp"
               alt="WoRD app icon"
               className="w-24 h-24 md:w-28 md:h-28 rounded-[1.6rem] border border-white/10"
-              style={{ boxShadow: '0 18px 50px rgba(230,57,53,0.22)' }}
+              style={{ boxShadow: '0 18px 50px rgba(230,57,53,0.22)', viewTransitionName: 'icon-app-detail' }}
             />
             <div>
-              <Kicker>Published app · v1.7 · App Store</Kicker>
+              <Kicker>Published app · v1.9 · App Store</Kicker>
               <h1 className="text-3xl md:text-4xl tracking-tight">
                 <WordMark className="text-4xl md:text-5xl" />
                 <span className="font-semibold text-zinc-300"> — Speed Reading Trainer</span>
@@ -295,7 +295,7 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({ onBack }) => {
                   style={{ borderColor: 'rgba(255,219,107,0.3)', color: GOLD, backgroundColor: 'rgba(255,219,107,0.08)' }}
                 >
                   <Star className="w-3.5 h-3.5" style={{ fill: GOLD, color: GOLD }} strokeWidth={1.5} />
-                  4.4 rating
+                  4.6 rating
                 </span>
                 {['Education', 'Freemium', '4 languages'].map((t) => (
                   <span
