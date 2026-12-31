@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ChevronLeft, ArrowUpRight, Smartphone, Tablet } from 'lucide-react';
 import { ScreenshotGallery } from '../components/ScreenshotGallery';
 import { ClientLogos } from '../components/home/ClientLogos';
-import { RegisterClip } from '../components/RegisterClip';
+import { LoopClip, RegisterClip } from '../components/RegisterClip';
 import {
   LIVE_STATS,
   POSME_APP_STORE_URL,
@@ -49,6 +49,33 @@ const ARCHITECTURE = [
   'Wallet passes as a live surface. Apple Wallet passes are served through the PassKit web service and Google Wallet passes through the Google Wallet API, so stamps, tiers and promos reach the customer’s phone in seconds.',
   'Mexican e-invoicing. CFDI 4.0 through Facturapi following the 2026 SAT rules, with global invoices, withholdings, cancellations and credit notes, and self-invoicing from a QR on the ticket, tested against the sandbox.',
   'Releases that never break a sale. Signed automatic updates for Windows and Android ship over my own channel, download in the background and only install between sales. Publishing runs the 91 test suites first and stops on any failure, and verification scripts use mutations to prove each check catches the bug it guards.',
+];
+
+const SCREEN_DETAILS = [
+  {
+    file: 'posme-detail-sensors',
+    title: 'It points at the real thing',
+    text: 'Hand-drawn arrows run from the phone’s QR to the camera, and from the word NFC to its reader on the frame. I measured where both sit on the terminal, so each arrow ends right below its sensor, and they sway a little so people notice them.',
+    label: 'The waiting screen, with one arrow going up to the camera and another to the NFC reader on the frame',
+  },
+  {
+    file: 'posme-detail-preview',
+    title: 'You see what the camera sees',
+    text: 'The camera reads in the background. When a code gets close, a mirrored preview springs into view so people can line up their phone, then it makes room for their name and their card.',
+    label: 'A camera preview drops from the top of the screen, reads the pass and gives way to a greeting for Ana',
+  },
+  {
+    file: 'posme-detail-order',
+    title: 'Nothing jumps',
+    text: 'Every step is a new page, but whatever stays starts from where it was. The greeting and the card move to their corner while the first item slides in.',
+    label: 'Ana’s greeting and card move to the side while three items join her order',
+  },
+  {
+    file: 'posme-detail-stamp',
+    title: 'The stamp lands',
+    text: 'After paying, the stamp falls onto the card, the card takes the hit, a ring spreads and the count rolls from 7 to 8. Then it says how many are left for the free coffee.',
+    label: 'A new stamp falls onto Ana’s card and the count goes from 7 to 8 of 10',
+  },
 ];
 
 const TWO_SCREENS = [
@@ -207,17 +234,30 @@ export const WalletMeDetailView: React.FC<{ onBack: () => void }> = ({ onBack })
           <Kicker>New · LANDI C20 Pro</Kicker>
           <h2 className="text-2xl md:text-3xl font-semibold">A register that greets customers by name</h2>
           <p className="mt-3 mb-6 max-w-[62ch] leading-relaxed" style={{ color: MUTED }}>
-            The cashier has one touch screen and the customer has the other, with a camera and NFC. The customer shows
-            their pass, sees every item as it is added, picks the tip and watches the stamp land.
+            The cashier has one touch screen and the customer has the other, with a camera and NFC. Nobody trains
+            a customer, so that screen has to explain itself. I designed and animated every step of it.
           </p>
           <RegisterClip className="rounded-xl md:rounded-2xl" />
           <p className="mt-3 text-xs" style={{ color: MUTED }}>
-            3D model with the real register’s screens. MOPA Coffee is a sample business.{' '}
+            The register’s real screens, in a 3D model and a drawn frame. MOPA Coffee is a sample business.{' '}
             <a href={TWO_SCREEN_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 text-zinc-100">
               Try it on walletme.mx (in Spanish)
             </a>
           </p>
-          <div className="mt-8 max-w-[78ch]">
+          <h3 className="mt-10 mb-5 text-xl font-semibold">The details customers feel</h3>
+          <ul className="grid md:grid-cols-2 gap-x-6 gap-y-8">
+            {SCREEN_DETAILS.map(({ file, title, text, label }) => (
+              <li key={file}>
+                <LoopClip file={file} width={960} height={720} name={`the “${title}” clip`} label={label} className="rounded-xl md:rounded-2xl" />
+                <h4 className="mt-4 font-semibold">{title}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed" style={{ color: MUTED }}>
+                  {text}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-10 mb-5 text-xl font-semibold">How it works</h3>
+          <div className="max-w-[78ch]">
             <LeadList items={TWO_SCREENS} />
           </div>
         </section>

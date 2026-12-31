@@ -95,7 +95,7 @@ export const ECOSYSTEM_TILES: EcosystemTile[] = [
     kind: 'clip',
     layout: 'full',
     title: 'Two-screen register',
-    detail: 'POSMe on a LANDI C20 Pro. The customer’s own screen reads their pass, greets them by name and adds the stamp.',
+    detail: 'POSMe on a LANDI C20 Pro. The customer’s screen points at the camera and the NFC reader, shows what the camera sees and animates every step.',
   },
 ];
 
