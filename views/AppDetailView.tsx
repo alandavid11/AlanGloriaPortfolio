@@ -14,15 +14,14 @@ const PAPER = '#F5F5F7';         // reader white
 const DIM = '#98989F';
 
 const WORD_SCREENSHOTS: ScreenshotItem[] = [
-  { src: '/word-01.webp', alt: 'WoRD hero — read faster, think sharper', label: 'Hero' },
-  { src: '/word-02.webp', alt: 'WoRD RSVP reader with a glowing golden word to catch', label: 'Reader' },
-  { src: '/word-03.webp', alt: 'WoRD Arcade — Word Hunt, Odd One Out and daily missions', label: 'Arcade' },
-  { src: '/word-04.webp', alt: 'WoRD reading analytics, records and consistency heatmap', label: 'Stats' },
-  { src: '/word-05.webp', alt: 'WoRD personalized reading plan with schedule', label: 'Reading Plan' },
-  { src: '/word-06.webp', alt: 'WoRD achievements and badges', label: 'Achievements' },
-  { src: '/word-07.webp', alt: 'WoRD home and lock screen widgets', label: 'Widgets' },
-  { src: '/word-08.webp', alt: 'WoRD shareable reading stats card', label: 'Share cards' },
-  { src: '/word-09.webp', alt: 'WoRD find your limit speed test', label: 'Speed test' },
+  { src: '/word-01.webp', alt: 'WoRD reader showing one word with its focal letter in red', label: 'Reader' },
+  { src: '/word-02.webp', alt: 'WoRD home with a 14-day streak and the reading of the day', label: 'Home' },
+  { src: '/word-03.webp', alt: 'WoRD stats with average speed, words read and comprehension', label: 'Stats' },
+  { src: '/word-04.webp', alt: 'WoRD Arcade with Schulte Table, Memory Flash, Color Clash and Word Scramble', label: 'Arcade' },
+  { src: '/word-05.webp', alt: 'WoRD library with 260 stories and your own books', label: 'Library' },
+  { src: '/word-06.webp', alt: 'WoRD challenge results with 4 of 4 correct answers', label: 'Results' },
+  { src: '/word-07.webp', alt: 'WoRD metal medal for reading at 600 words per minute', label: 'Medals' },
+  { src: '/word-08.webp', alt: 'WoRD Schulte Table game', label: 'Schulte Table' },
 ];
 
 const spring = { type: 'spring' as const, stiffness: 100, damping: 20 };
@@ -38,7 +37,8 @@ const KEY_FEATURES = [
   'Reading Plans — personalized schedule that ramps your target WPM toward a goal, never repeating a reading',
   'Challenge Mode — read + quiz scoring (accuracy × WPM), daily challenge & 60s Focus Sprint',
   '"Find Your Limit" speed test that measures real reading speed and assigns a level',
-  '720 stories + 160 quick-practice readings across EN / ES / FR / PT — shuffled-bag rotation so sessions never repeat',
+  '260 stories in each of 4 languages (EN / ES / FR / PT), plus your own books from PDF, EPUB or plain text',
+  'Five brain games: Schulte Table, Memory Flash, Color Clash, Wide Eye and Word Scramble',
   'Training Hub — XP, levels 1–25, achievements, streaks with automatic Streak Freeze',
   'WidgetKit home + lock-screen widgets synced via App Group, and streak notifications that deep-link straight into a session',
   'Shareable result cards sized for Instagram & Facebook Stories',
@@ -61,7 +61,7 @@ const MONETIZATION = [
     title: 'Pro gating',
     pro: false,
     detail:
-      'SubscriptionService.isPro is the single flag: suppresses all ads, unlocks ~100 premium stories, speed test, advanced Swift Charts stats, premium challenge categories, Pro training drills, and doubles arcade rewards.',
+      'SubscriptionService.isPro is the single flag: suppresses all ads, unlocks 148 premium stories per language, speed test, advanced Swift Charts stats, premium challenge categories, Pro training drills, and doubles arcade rewards.',
   },
 ];
 
@@ -69,15 +69,15 @@ const ARCHITECTURE = [
   'MVVM + singleton Services — Views → ViewModels → Services → bundled JSON / UserDefaults',
   'TimingEngine (CADisplayLink) drives word-by-word RSVP with punctuation pause multipliers — golden/intruder words dwell longer with a tap grace window that shrinks exponentially with the combo',
   'QuestService generates deterministic daily missions (seeded from the day ordinal) with a claimable XP chest; GameCenterService submits daily-challenge scores to the global leaderboard',
-  'ContentCatalogService aggregates 180 stories × 4 languages from bundled JSON',
+  'ContentCatalogService aggregates 260 stories × 4 languages from bundled JSON',
   'ScoreService persists sessions to UserDefaults and writes shared stats for the widget extension',
-  'CAEmitterLayer ember particle system renders the brand atmosphere on the GPU render server — near-zero main-thread cost, honors Reduce Motion',
+  'Metal shaders through SwiftUI’s colorEffect draw the medals, which tilt with the phone and catch the light, plus the streak flame and the arcade cards',
 ];
 
 const TECH_STACK = [
   'SwiftUI + @Observable ViewModels',
-  'RevenueCat 5.73 + RevenueCatUI',
-  'Google Mobile Ads 13.3 + UMP consent',
+  'RevenueCat 5.80 + RevenueCatUI',
+  'Google Mobile Ads 13.6 + UMP consent',
   'GameKit — Game Center leaderboards',
   'WidgetKit extension with App Group sync',
   'Custom LocalizedStrings (4 languages, no .strings files)',
@@ -330,7 +330,7 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({ onBack }) => {
                     keeping comprehension in check with post-story quizzes.
                   </p>
                   <p className="text-sm leading-relaxed mb-4" style={{ color: DIM }}>
-                    The app ships 720 stories (180 per language × 4 locales), personalized Reading Plans that schedule
+                    The app ships 260 stories in each of its 4 languages, personalized Reading Plans that schedule
                     sessions and ramp the target speed toward a goal, and an Arcade layer that turns reading itself into
                     a game: golden words to catch mid-stream, intruder words to expel, daily missions with an XP chest,
                     and a Weekly League on Game Center — plus XP/level progression and WidgetKit extensions that read

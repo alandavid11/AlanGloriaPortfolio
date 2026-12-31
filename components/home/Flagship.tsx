@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Smartphone, Tablet } from 'lucide-react';
 import { Reveal } from './Section';
 import { RouteLink } from '../RouteLink';
 import { ClientLogos } from './ClientLogos';
+import { RegisterClip } from '../RegisterClip';
 import {
   ECOSYSTEM_TILES,
   ENGINEERING_PILLARS,
@@ -18,9 +19,11 @@ const LAYOUT: Record<EcosystemTile['layout'], string> = {
   tall: 'md:row-span-2 h-96 md:h-auto',
   square: 'h-56 md:h-auto',
   wide: 'md:col-span-2 h-56 md:h-auto',
+  full: 'md:col-span-4 md:row-span-2 flex flex-col md:flex-row-reverse',
 };
 
 const TileVisual: React.FC<{ tile: EcosystemTile }> = ({ tile }) => {
+  if (tile.kind === 'clip') return <RegisterClip className="md:h-full md:aspect-[1440/732] shrink-0" />;
   if (tile.kind === 'passes') {
     return (
       <div className="absolute inset-0 flex items-start justify-center pt-5">
@@ -108,7 +111,7 @@ export const Flagship: React.FC<{ onOpenCaseStudy: () => void }> = ({ onOpenCase
       {ECOSYSTEM_TILES.map((tile) => (
         <figure key={tile.title} className={`eco-tile ${LAYOUT[tile.layout]}`}>
           <TileVisual tile={tile} />
-          <figcaption className="eco-caption">
+          <figcaption className={tile.kind === 'clip' ? 'p-4 md:p-5 md:self-end' : 'eco-caption'}>
             <p className="text-sm font-semibold text-zinc-50">{tile.title}</p>
             <p className="text-xs text-zinc-300/85 mt-0.5 leading-snug">{tile.detail}</p>
           </figcaption>

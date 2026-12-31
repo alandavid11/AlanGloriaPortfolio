@@ -55,7 +55,7 @@ export const APPS: AppProduct[] = [
     name: 'WoRD',
     status: 'App Store · 4.6★',
     tagline: 'A speed reading trainer with an arcade inside.',
-    hook: 'A CADisplayLink RSVP engine, a Game Center league, widgets and RevenueCat subscriptions.',
+    hook: 'A CADisplayLink RSVP engine, a Game Center league, Metal medals, widgets and RevenueCat subscriptions.',
     stack: ['SwiftUI', 'WidgetKit', 'Game Center', 'RevenueCat'],
     rgb: '251, 113, 133',
     icon: '/word-icon.webp',

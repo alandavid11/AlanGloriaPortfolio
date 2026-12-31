@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import { ChevronLeft, ArrowUpRight, Smartphone, Tablet } from 'lucide-react';
 import { ScreenshotGallery } from '../components/ScreenshotGallery';
 import { ClientLogos } from '../components/home/ClientLogos';
+import { RegisterClip } from '../components/RegisterClip';
 import {
   LIVE_STATS,
   POSME_APP_STORE_URL,
   POSME_CAJA_APP_STORE_URL,
   POSME_IPHONE_SCREENSHOTS,
   POS_SCREENSHOTS,
+  TWO_SCREEN_URL,
   WALLETME_URL,
 } from '../data/walletme';
 
@@ -30,6 +32,7 @@ const PIECES: [string, string, string][] = [
   ['WalletMe pass', 'Apple Wallet · Google Wallet', 'Stamp card, rewards, Bronze, Silver and Gold tiers, promos on the lock screen, birthdays, gift cards and points or cashback on one pass.'],
   ['NFC tags', 'NTAG 424 DNA with SUN', 'Give a new customer their card or add a stamp with one tap. Every tap is signed and can’t be copied.'],
   ['POSMe register', 'Windows · Android tablets', 'The point of sale with WalletMe built in. Works offline, prints tickets and kitchen orders, opens the cash drawer.'],
+  ['Two-screen register', 'LANDI C20 Pro · Android', 'POSMe on a terminal with a touch screen for the customer, who sees the order, picks the tip and gets the stamp. Offered on walletme.mx since December 30, 2026.'],
   ['POSMe Caja', 'iPad · App Store', 'The same register core on iPad, published on the App Store.'],
   ['POSMe Lavado', 'iPad Air 1 · iPadOS 12', 'A car wash register on hardware the App Store no longer supports, installed ad hoc.'],
   ['POSMe for iPhone', 'SwiftUI · App Store', 'The owner app: sales against last week, every ticket and cash count, menu edits, corrections, invoicing and alerts.'],
@@ -46,6 +49,14 @@ const ARCHITECTURE = [
   'Wallet passes as a live surface. Apple Wallet passes are served through the PassKit web service and Google Wallet passes through the Google Wallet API, so stamps, tiers and promos reach the customer’s phone in seconds.',
   'Mexican e-invoicing. CFDI 4.0 through Facturapi following the 2026 SAT rules, with global invoices, withholdings, cancellations and credit notes, and self-invoicing from a QR on the ticket, tested against the sandbox.',
   'Releases that never break a sale. Signed automatic updates for Windows and Android ship over my own channel, download in the background and only install between sales. Publishing runs the 91 test suites first and stops on any failure, and verification scripts use mutations to prove each check catches the bug it guards.',
+];
+
+const TWO_SCREENS = [
+  'A second screen with its own web view. The customer screen is an Android Presentation driven by a Kotlin plugin, and the register sends it each page, so both screens always show the same order.',
+  'The camera reads the pass in about 35 ms. The first reader, jsQR, took 130 to 157 ms per frame on the main thread, so I moved to the BarcodeDetector in the terminal’s web view and kept jsQR as the fallback. No image is saved or sent.',
+  'An Android terminal that works as an NFC tag. Its NFC kept looking for payment cards, so an iPhone opened Wallet instead of the link. I got the chip to stop looking and wrote a signed link into its built-in tag: a new customer holds their phone to the screen and gets their card.',
+  'Tuned on the real terminal. The animated arrows at 60 fps kept 2.4 of its 8 cores busy on the USB screen, so now they run at 10 fps on a timer.',
+  'The 3D model is mine too. I drew the terminal in three.js from its official measurements, with screens recorded from the real register, and anyone can run a full sale on it for five kinds of business.',
 ];
 
 const AI_IN_PRODUCTION = [
@@ -69,6 +80,7 @@ const STACK = [
   'Next.js 16 · TypeScript',
   'Supabase (Postgres · Realtime)',
   'Tauri 2 · React · Rust',
+  'Kotlin · three.js',
   'SQLite with sync',
   'SwiftUI · UIKit',
   'PassKit · Google Wallet API',
@@ -191,6 +203,25 @@ export const WalletMeDetailView: React.FC<{ onBack: () => void }> = ({ onBack })
           </ol>
         </section>
 
+        <section className="mb-14">
+          <Kicker>New · LANDI C20 Pro</Kicker>
+          <h2 className="text-2xl md:text-3xl font-semibold">A register that greets customers by name</h2>
+          <p className="mt-3 mb-6 max-w-[62ch] leading-relaxed" style={{ color: MUTED }}>
+            The cashier has one touch screen and the customer has the other, with a camera and NFC. The customer shows
+            their pass, sees every item as it is added, picks the tip and watches the stamp land.
+          </p>
+          <RegisterClip className="rounded-xl md:rounded-2xl" />
+          <p className="mt-3 text-xs" style={{ color: MUTED }}>
+            3D model with the real register’s screens. MOPA Coffee is a sample business.{' '}
+            <a href={TWO_SCREEN_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 text-zinc-100">
+              Try it on walletme.mx (in Spanish)
+            </a>
+          </p>
+          <div className="mt-8 max-w-[78ch]">
+            <LeadList items={TWO_SCREENS} />
+          </div>
+        </section>
+
         <section className="mb-14 space-y-8">
           <ScreenshotGallery items={POS_SCREENSHOTS} variant="desktop" />
           <ScreenshotGallery items={POSME_IPHONE_SCREENSHOTS} variant="phone" />
@@ -200,7 +231,7 @@ export const WalletMeDetailView: React.FC<{ onBack: () => void }> = ({ onBack })
           <div className="lg:col-span-2 space-y-14">
             <section>
               <Kicker>The ecosystem</Kicker>
-              <h2 className="text-2xl font-semibold mb-5">Eight pieces, one account</h2>
+              <h2 className="text-2xl font-semibold mb-5">Nine pieces, one account</h2>
               <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 {PIECES.map(([name, platform, detail]) => (
                   <li key={name} className="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-x-6 gap-y-1 py-4">

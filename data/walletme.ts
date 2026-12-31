@@ -2,6 +2,7 @@ import { ScreenshotItem } from '../components/ScreenshotGallery';
 
 export const WALLETME_URL = 'https://walletme.mx';
 export const POSME_APP_STORE_URL = 'https://apps.apple.com/mx/app/posme/id6824278802';
+export const TWO_SCREEN_URL = 'https://walletme.mx/punto-de-venta/doble-pantalla';
 export const POSME_CAJA_APP_STORE_URL = 'https://apps.apple.com/mx/app/posme-caja/id6826106180';
 
 /**
@@ -29,8 +30,8 @@ export const CLIENTS = [
 export type EcosystemTile = {
   title: string;
   detail: string;
-  layout: 'hero' | 'tall' | 'square' | 'wide';
-} & ({ kind: 'image'; src: string; width: number; small: string; alt: string; fit?: 'cover' | 'phone' } | { kind: 'passes' });
+  layout: 'hero' | 'tall' | 'square' | 'wide' | 'full';
+} & ({ kind: 'image'; src: string; width: number; small: string; alt: string; fit?: 'cover' | 'phone' } | { kind: 'passes' } | { kind: 'clip' });
 
 export const ECOSYSTEM_TILES: EcosystemTile[] = [
   {
@@ -89,6 +90,12 @@ export const ECOSYSTEM_TILES: EcosystemTile[] = [
     alt: 'POSMe inventory with recipes, costs and low-stock alerts',
     title: 'Inventory and costs',
     detail: 'Recipes that deduct ingredients on every sale, alerts and a supplier shopping list.',
+  },
+  {
+    kind: 'clip',
+    layout: 'full',
+    title: 'Two-screen register',
+    detail: 'POSMe on a LANDI C20 Pro. The customer’s own screen reads their pass, greets them by name and adds the stamp.',
   },
 ];
 

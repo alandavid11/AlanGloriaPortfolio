@@ -164,8 +164,8 @@ export const HeroPhone: React.FC = () => {
               <div className="hp-small-widgets">
                 <div className="hp-small hp-small-word">
                   <p className="hp-small-app">WoRD</p>
-                  <p className="hp-small-number">580</p>
-                  <p className="hp-small-label">WPM reading level</p>
+                  <p className="hp-small-number">504</p>
+                  <p className="hp-small-label">WPM average speed</p>
                 </div>
                 <div className="hp-small hp-small-posme">
                   <p className="hp-small-app">POSMe · today</p>
