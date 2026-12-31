@@ -106,6 +106,7 @@ function routeHtml(): Plugin {
           'the static hero'
         );
         html = preload(html, route.chunk);
+        if (route.firstImage) html = html.replace('</head>', `  <link rel="preload" as="image" fetchpriority="high" href="${route.firstImage}">\n  </head>`);
         const file = path.join(outDir, route.path.replace(/^\//, '') + '.html');
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, html);

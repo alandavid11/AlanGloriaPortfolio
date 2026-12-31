@@ -12,6 +12,7 @@ export const VIEW_ROUTES: Record<ViewState, RouteSeo> = {
   'walletme-detail': {
     path: '/apps/walletme',
     chunk: 'WalletMeDetailView',
+    firstImage: '/posme-01-caja.webp',
     image: '/og-walletme.png',
     title: 'WalletMe + POSMe case study: point of sale and Wallet loyalty | Alan Gloria',
     description:
@@ -20,6 +21,7 @@ export const VIEW_ROUTES: Record<ViewState, RouteSeo> = {
   'duogym-detail': {
     path: '/apps/duogym',
     chunk: 'DuoGymDetailView',
+    firstImage: '/duogym-gym-400.webp',
     image: '/og-duogym.png',
     title: 'DuoGym case study: a gym tracker for two on iPhone and Apple Watch | Alan Gloria',
     description:
@@ -28,6 +30,7 @@ export const VIEW_ROUTES: Record<ViewState, RouteSeo> = {
   'raro-detail': {
     path: '/apps/raro',
     chunk: 'RaroDetailView',
+    firstImage: '/raro-01-camara-400.webp',
     image: '/og-raro.png',
     title: 'Raro case study — collectible cards from real places | Alan Gloria',
     description:
@@ -36,6 +39,7 @@ export const VIEW_ROUTES: Record<ViewState, RouteSeo> = {
   'triplook-detail': {
     path: '/apps/triplook',
     chunk: 'TriplookDetailView',
+    firstImage: '/triplook-tripDetail-400.webp',
     image: '/triplook/og.png',
     title: 'Triplook case study — AI travel outfit planner for iOS | Alan Gloria',
     description:
@@ -44,6 +48,7 @@ export const VIEW_ROUTES: Record<ViewState, RouteSeo> = {
   'app-detail': {
     path: '/apps/word',
     chunk: 'AppDetailView',
+    firstImage: '/word-01-400.webp',
     image: '/og-word.png',
     title: 'WoRD case study — speed reading trainer for iOS | Alan Gloria',
     description:
@@ -52,6 +57,7 @@ export const VIEW_ROUTES: Record<ViewState, RouteSeo> = {
   'remainingweeks-detail': {
     path: '/apps/remainingweeks',
     chunk: 'RemainingWeeksDetailView',
+    firstImage: '/remainingweeks-01-devices-400.webp',
     image: '/og-remainingweeks.png',
     title: 'RemainingWeeks case study — life calendar for iPhone & Apple Watch | Alan Gloria',
     description:

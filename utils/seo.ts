@@ -6,6 +6,8 @@ export interface RouteSeo {
   description: string;
   /** Component that draws the route, so its code can be preloaded. */
   chunk: string;
+  /** First screenshot on the page, requested before the JavaScript arrives. */
+  firstImage?: string;
   /** Share image, 1200 x 630. The home page's when missing. */
   image?: string;
 }
