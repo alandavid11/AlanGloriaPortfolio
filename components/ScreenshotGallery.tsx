@@ -85,7 +85,7 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({
         {items.map((item, idx) => (
           <motion.figure
             key={item.src}
-            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+            initial={reduceMotion || idx < 3 ? false : { opacity: 0, y: 8 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: idx * 0.04 }}
@@ -94,7 +94,14 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({
             <div
               className={`screenshot-frame overflow-hidden border border-white/10 bg-zinc-900 shadow-lg shadow-black/30 ${cfg.radius}`}
             >
-              <img src={item.src} alt={item.alt} className={cfg.image} loading={idx < 3 ? 'eager' : 'lazy'} />
+              <img
+                // Phones are drawn 160 px wide: every one of them has a 400 px copy.
+                src={variant === 'phone' ? item.src.replace('.webp', '-400.webp') : item.src}
+                alt={item.alt}
+                className={cfg.image}
+                loading={idx < 3 ? 'eager' : 'lazy'}
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
+              />
             </div>
             <figcaption className="mt-1.5 text-[10px] font-mono text-zinc-500 tracking-wide">
               {item.label}

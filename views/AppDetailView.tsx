@@ -85,7 +85,7 @@ const TECH_STACK = [
 
 const FACTS: [string, string][] = [
   ['Rating', '4.6 / 5'],
-  ['Version', '1.7 — Arcade Update'],
+  ['Version', '1.9'],
   ['Bundle', 'com.Producciones4D.WoRD'],
   ['Category', 'Education'],
   ['Monetization', 'RevenueCat + AdMob'],
