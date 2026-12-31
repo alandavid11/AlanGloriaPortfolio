@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- LinkedIn banner, 1584 x 396. Render at 2x: see render.sh for the Chrome flags. Keep it in step with og.html. -->
+<html lang="en"><head><meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1584px; height: 396px; overflow: hidden; background: #09090b; }
+  .b { position: relative; width: 1584px; height: 396px; overflow: hidden; font-family: 'Outfit', system-ui, sans-serif; color: #fafafa;
+    background:
+      radial-gradient(34% 80% at 14% 0%, rgba(45, 212, 191, 0.13), transparent 70%),
+      radial-gradient(30% 70% at 90% 100%, rgba(56, 189, 248, 0.07), transparent 70%),
+      #09090b; }
+  .b::before { content: ''; position: absolute; inset: 0; opacity: 0.5;
+    background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 12px 12px;
+    mask-image: linear-gradient(90deg, #000, transparent 75%); }
+  .copy { position: absolute; left: 380px; top: 70px; }
+  .eyebrow { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: 0.2em; color: #71717a; text-transform: uppercase; }
+  .eyebrow b { color: #e4e4e7; font-weight: 500; }
+  h1 { margin-top: 18px; font-size: 42px; line-height: 1.04; font-weight: 600; letter-spacing: -0.04em; }
+  h1 span { color: #a1a1aa; }
+  .apps { margin-top: 26px; display: flex; align-items: center; gap: 14px; }
+  .icons { display: flex; }
+  .icons img { width: 34px; height: 34px; border-radius: 9px; margin-left: -7px; box-shadow: 0 0 0 2px #09090b; background: #0b0b0f; object-fit: cover; }
+  .icons img:first-child { margin-left: 0; }
+  .apps p { font-size: 16px; font-weight: 500; color: #d4d4d8; }
+  .apps p i { font-style: normal; color: #52525b; padding: 0 6px; }
+  .phone { position: absolute; aspect-ratio: 9 / 19.5; padding: 6px; background: linear-gradient(150deg, #3a3a42, #121216 45%, #26262c);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 30px 60px -20px rgba(0,0,0,0.9); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .s { width: 176px; border-radius: 30px; opacity: 0.94; } .s img { border-radius: 25px; }
+  .raro { left: 968px; top: 128px; transform: rotate(-7deg); z-index: 1; }
+  .word { left: 1096px; top: 84px; transform: rotate(-3deg); z-index: 2; }
+  .trip { left: 1412px; top: 96px; transform: rotate(6deg); z-index: 2; }
+  .posme { width: 208px; left: 1236px; top: 54px; border-radius: 35px; z-index: 3; } .posme img { border-radius: 30px; }
+</style></head>
+<body><div class="b">
+  <div class="copy">
+    <p class="eyebrow">Forward Deployed Engineer · iOS · <b>Founder of WalletMe + POSMe</b></p>
+    <h1>I build products people use,<br /><span>and pay for.</span></h1>
+    <div class="apps">
+      <div class="icons"><img src="../../public/posme-icon.webp" /><img src="../../public/duogym-icon.webp" /><img src="../../public/raro-icon.webp" /><img src="../../public/word-icon.webp" /><img src="../../public/triplook-icon.webp" /><img src="../../public/remainingweeks-icon.webp" /></div>
+      <p>7 apps on the App Store<i>·</i>alangloria.com</p>
+    </div>
+  </div>
+  <div class="phone s raro"><img src="../../public/raro-app-home.webp" /></div>
+  <div class="phone s word"><img src="../../public/word-01-home.webp" /></div>
+  <div class="phone s trip"><img src="../../public/duogym-gym-dark.webp" /></div>
+  <div class="phone posme"><img src="../../public/posme-iphone-inicio.webp" /></div>
+</div></body></html>

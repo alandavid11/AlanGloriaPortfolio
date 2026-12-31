@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- LinkedIn reel, 1080 x 1350, 19.8 s. Render: node scripts/og/render-video.mjs reel-2026.html out.mp4
+     Release dates are the App Store's own (itunes.apple.com/lookup). -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@400;500;600;700&display=block" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #09090b; }
+  .reel { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Outfit', sans-serif; color: #fafafa; background: #09090b; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(52% 46% at 74% 50%, rgba(var(--rgb), 0.26), transparent 74%); }
+  .dots { position: absolute; inset: 0; opacity: 0.55; background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px); background-size: 22px 22px; mask-image: linear-gradient(110deg, #000, transparent 62%); }
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .label { position: absolute; left: 72px; top: 76px; font-size: 27px; color: #a1a1aa; }
+  .year { position: absolute; right: 72px; top: 76px; font-size: 27px; color: #fafafa; }
+  .count { position: absolute; left: 58px; top: 116px; height: 440px; overflow: hidden; font-size: 470px; line-height: 440px; font-weight: 700; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; padding-right: 30px; }
+  .count span { display: block; height: 440px; }
+  .plus { position: absolute; left: 372px; top: 172px; font-size: 100px; font-weight: 700; letter-spacing: -0.04em; color: #ffd84d; }
+  .copy { position: absolute; left: 72px; top: 610px; width: 480px; }
+  .copy .icons { display: flex; gap: 16px; }
+  .copy .icons img { width: 112px; height: 112px; border-radius: 26px; background: #0b0b0f; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
+  .copy .date { margin-top: 30px; font-size: 26px; color: rgb(var(--rgb)); }
+  .mask { overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .copy h2 { margin-top: 12px; font-size: 76px; line-height: 0.98; font-weight: 700; letter-spacing: -0.045em; }
+  .copy p { margin-top: 22px; font-size: 38px; line-height: 1.22; color: #b4b4bd; letter-spacing: -0.015em; text-wrap: balance; }
+  .copy.long h2 { font-size: 58px; line-height: 1.04; }
+  .hook h2 { font-size: 84px; margin-top: 0; }
+  .hook p { font-size: 42px; }
+  .stage { position: absolute; left: 566px; top: 170px; width: 442px; height: 960px; }
+  .phone { position: absolute; left: 0; top: 0; width: 442px; height: 958px; padding: 12px; border-radius: 74px; background: linear-gradient(150deg, #3f3f48, #131317 45%, #2a2a31); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.12), 0 60px 110px -30px rgba(0, 0, 0, 0.95); }
+  .phone .in { position: relative; width: 100%; height: 100%; border-radius: 62px; overflow: hidden; background: #050506; }
+  .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone.a, .phone.b { width: 336px; height: 728px; padding: 10px; border-radius: 58px; }
+  .phone.a { left: -26px; top: 0; }
+  .phone.b { left: 142px; top: 226px; }
+  .phone.a .in, .phone.b .in { border-radius: 48px; }
+  #dark { position: absolute; inset: 0; }
+  .empty { display: grid; place-items: center; font-size: 26px; color: #71717a; }
+  .photo { position: absolute; inset: 0; border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.14), 0 60px 110px -30px rgba(0, 0, 0, 0.95); }
+  .photo img { position: absolute; height: 100%; left: -140px; top: 0; }
+  .wipe { position: absolute; top: 12px; bottom: 12px; width: 5px; background: #fff; left: 12px; box-shadow: 0 0 24px rgba(0, 0, 0, 0.5); }
+  .poster { position: absolute; width: 296px; border-radius: 32px; left: 66px; top: 150px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.16), 0 40px 80px -24px rgba(0, 0, 0, 0.9); }
+  .note { position: absolute; left: 0; right: 0; top: 890px; text-align: center; font-size: 22px; color: #a1a1aa; }
+  .grid { position: absolute; left: 566px; top: 176px; width: 442px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 0; justify-items: center; }
+  .grid div { text-align: center; }
+  .grid img { display: block; width: 164px; height: 164px; margin: 0 auto 14px; border-radius: 38px; background: #0b0b0f; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
+  .grid p { font-size: 25px; font-weight: 500; color: #d4d4d8; }
+  .time { position: absolute; left: 72px; right: 72px; top: 1206px; height: 80px; }
+  .rail, .fill { position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 4px; background: #27272a; }
+  .fill { background: #fafafa; transform-origin: left; }
+  .stop { position: absolute; top: 0; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #3f3f46; border: 5px solid #09090b; }
+  .stop i { position: absolute; inset: -5px; border-radius: 50%; background: rgb(var(--rgb)); border: 4px solid #09090b; }
+  .months { position: absolute; left: 0; right: 0; top: 42px; display: grid; grid-template-columns: repeat(12, 1fr); font-size: 21px; color: #71717a; }
+</style>
+</head>
+<body>
+<div class="reel">
+  <div class="dots"></div>
+  <p class="label mono">My own apps on the App Store</p><p class="year mono">2026</p>
+  <div class="time"><div class="rail"></div><div class="fill" id="fill"></div><div id="stops"></div><div class="months mono">JFMAMJJASOND</div></div>
+  <div class="count"><div id="roll"></div></div>
+  <div class="plus" id="plus">+ 1</div>
+  <div id="scenes"></div>
+</div>
+<script>
+  const img = (name) => `<img src="../../public/${name}.webp" alt="" />`;
+  const phone = (name, cls = '') => `<div class="phone ${cls}"><div class="in">${img(name)}</div></div>`;
+  const OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  const IN = 'cubic-bezier(0.7, 0, 0.84, 0)';
+  const INOUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
+  const BACK = 'cubic-bezier(0.34, 1.4, 0.64, 1)';
+
+  // at: second it starts. n: what the counter says. day: share of the year on its release date.
+  const SCENES = [
+    { id: 'hook', at: 0, n: 0, rgb: '120, 160, 175', copy: `<h2>January 1</h2><p>I had no apps of my own on the App Store.</p>`, stage: `<div class="phone"><div class="in empty mono">No apps yet</div></div>` },
+    { id: 'word', at: 2.4, n: 1, day: 19 / 365, date: 'January 20', rgb: '251, 113, 133', icons: ['word-icon'], name: 'WoRD', line: 'Speed reading, one word at a time.', stage: phone('word-01-home') },
+    { id: 'pair', at: 4.5, n: 3, day: 182 / 365, date: 'July 2', rgb: '226, 178, 112', icons: ['triplook-icon', 'remainingweeks-icon'], long: 1, name: 'Triplook and RemainingWeeks', line: 'Two apps on the same day.', stage: phone('remainingweeks-app-home', 'b') + phone('triplook-looks', 'a') },
+    { id: 'raro', at: 6.7, n: 4, day: 215 / 365, date: 'August 4', rgb: '220, 192, 138', icons: ['raro-icon'], name: 'Raro', line: 'Real places as trading cards.', stage: phone('raro-app-home') },
+    { id: 'posme', at: 8.7, n: 5, day: 293 / 365, date: 'October 21', rgb: '52, 199, 140', icons: ['posme-icon'], name: 'POSMe', line: 'A store owner’s sales, in their pocket.', stage: phone('posme-iphone-inicio') },
+    { id: 'caja', at: 10.6, n: 6, day: 307 / 365, date: 'November 4', rgb: '224, 160, 96', icons: ['posme-icon'], name: 'POSMe Caja', line: 'The register. It sells without internet.', stage: `<div class="photo">${img('posme-ipad')}</div>` },
+    { id: 'duo', at: 12.5, n: 7, day: 341 / 365, date: 'December 8', rgb: '111, 151, 255', icons: ['duogym-icon'], name: 'DuoGym', line: 'A gym tracker for two, on iPhone and Watch.', stage: `<div class="phone"><div class="in">${img('duogym-gym')}<div id="dark">${img('duogym-gym-dark')}</div></div><div class="wipe" id="wipe"></div></div>` },
+    { id: 'punch', at: 15.2, n: 7, date: 'And a web app', rgb: '255, 216, 77', icons: ['screenshotpunch-icon'], long: 1, name: 'ScreenshotPunch', line: 'It turns captures into App Store screenshots.', stage: `${[1, 2, 3].map((i) => img(`screenshotpunch-0${i}`).replace('<img', '<img class="poster"')).join('')}<p class="note mono">Demo app</p>` },
+    { id: 'end', at: 17.4, n: 7, rgb: '120, 160, 175', copy: `<h2>One year.</h2><p>Designed, built and shipped by me.</p><p style="color:#fafafa;font-weight:600;margin-top:34px">alangloria.com</p>`, stage: '' },
+  ];
+  const DURATION = 20.4;
+
+  const anims = [];
+  const A = (el, frames, at, dur, easing, fill = 'both') => {
+    const a = el.animate(frames, { delay: at * 1000, duration: dur * 1000, easing, fill });
+    a.pause(); anims.push(a);
+  };
+  const $ = (q, root = document) => [...root.querySelectorAll(q)];
+
+  document.getElementById('roll').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `<span>${n}</span>`).join('');
+  document.querySelector('.months').innerHTML = [...'JFMAMJJASOND'].map((m) => `<span>${m}</span>`).join('');
+  document.getElementById('stops').innerHTML = SCENES.filter((s) => s.day).map((s) => `<div class="stop" style="left:${s.day * 100}%;--rgb:${s.rgb}"><i id="stop-${s.id}"></i></div>`).join('');
+  document.getElementById('scenes').innerHTML = SCENES.map((s) => `
+    <div class="glow" id="glow-${s.id}" style="--rgb:${s.rgb}"></div>
+    <div class="copy ${s.copy ? 'hook' : s.long ? 'long' : ''}" id="copy-${s.id}" style="--rgb:${s.rgb}">${s.copy || `
+      <div class="icons">${s.icons.map(img).join('')}</div>
+      <p class="date mono">${s.date}</p><h2>${s.name}</h2><p>${s.line}</p>`}</div>
+    <div class="stage" id="stage-${s.id}">${s.stage}</div>`).join('') + `<div class="grid" id="grid">${[['word', 'WoRD'], ['triplook', 'Triplook'], ['remainingweeks', 'RemainingWeeks'], ['raro', 'Raro'], ['posme', 'POSMe'], ['posme', 'POSMe Caja'], ['duogym', 'DuoGym'], ['screenshotpunch', 'ScreenshotPunch']].map(([icon, name]) => `<div>${img(`${icon}-icon`)}<p>${name}</p></div>`).join('')}</div>`;
+  // Text lines rise from behind a mask.
+  $('.copy h2, .copy p').forEach((el) => { const mask = document.createElement('div'); mask.className = 'mask'; el.replaceWith(mask); mask.append(el); });
+
+  // How each screen comes in: [from, duration, easing].
+  const ENTER = {
+    word: ['translateX(620px) rotate(9deg)', 0.85, OUT],
+    raro: ['translateY(1200px) rotate(-7deg)', 0.8, OUT],
+    posme: ['translateX(620px) rotate(9deg)', 0.75, OUT],
+    caja: ['scale(0.72)', 0.6, BACK],
+    duo: ['translateY(1200px) rotate(6deg)', 0.85, OUT],
+  };
+  let day = 0;
+  SCENES.forEach((s, i) => {
+    const next = SCENES[i + 1];
+    const stage = document.getElementById(`stage-${s.id}`);
+    const lines = $('.mask > *', document.getElementById(`copy-${s.id}`));
+    const icons = $('.icons img', document.getElementById(`copy-${s.id}`));
+    A(document.getElementById(`glow-${s.id}`), [{ opacity: i ? 0 : 1 }, { opacity: 1 }], s.at, 0.7, 'linear');
+    if (i) {
+      icons.forEach((el, k) => A(el, [{ transform: 'scale(0)' }, { transform: 'none' }], s.at + 0.12 + k * 0.12, 0.5, BACK));
+      lines.forEach((el, k) => A(el, [{ transform: 'translateY(120%)' }, { transform: 'none' }], s.at + 0.16 + k * 0.08, 0.65, OUT));
+      A(document.getElementById('roll'), [{ transform: `translateY(${-440 * SCENES[i - 1].n}px)` }, { transform: `translateY(${-440 * s.n}px)` }], s.at + 0.05, 0.7, OUT, 'forwards');
+    }
+    if (s.day) {
+      A(document.getElementById(`stop-${s.id}`), [{ transform: 'scale(0)' }, { transform: 'scale(1.9)', offset: 0.45 }, { transform: 'none' }], s.at + 0.3, 0.6, 'ease-out');
+      A(document.getElementById('fill'), [{ transform: `scaleX(${day})` }, { transform: `scaleX(${s.day})` }], s.at - 0.15, 0.7, INOUT, i === 1 ? 'both' : 'forwards');
+      day = s.day;
+    }
+    if (ENTER[s.id]) A(stage, [{ transform: ENTER[s.id][0], opacity: s.id === 'caja' ? 0 : 1 }, { transform: 'none', opacity: 1 }], s.at + 0.05, ENTER[s.id][1], ENTER[s.id][2]);
+    if (next) {
+      // The old scene leaves faster than the new one arrives.
+      A(document.getElementById(`glow-${s.id}`), [{ opacity: 1 }, { opacity: 0 }], next.at, 0.7, 'linear', 'forwards');
+      [...icons, ...lines].forEach((el) => A(el, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60%)', opacity: 0 }], next.at - 0.12, 0.22, IN, 'forwards'));
+      A(stage, [{ transform: 'none' }, { transform: i % 2 ? 'translateY(-1250px) rotate(-6deg)' : 'translateX(640px) rotate(10deg)' }], next.at - 0.22, 0.34, IN, 'forwards');
+    }
+  });
+
+  // Nothing is ever fully still: each screen drifts while it is read.
+  ['word', 'raro', 'posme', 'duo'].forEach((id, k) => { const s = SCENES.findIndex((x) => x.id === id); A($(`#stage-${id} .phone`)[0], [{ transform: `rotate(${k % 2 ? 1.4 : -1.4}deg)` }, { transform: `translateY(-16px) rotate(${k % 2 ? -0.8 : 0.8}deg)` }], SCENES[s].at, SCENES[s + 1].at - SCENES[s].at, 'linear'); });
+  A($('#stage-caja img')[0], [{ transform: 'none' }, { transform: 'translateX(-34px) scale(1.05)' }], SCENES[5].at, 2, 'linear');
+  A($('.empty')[0], [{ color: '#a1a1aa' }, { color: '#5b5b64' }, { color: '#a1a1aa' }], 0.3, 1.8, 'ease-in-out');
+
+  const at = Object.fromEntries(SCENES.map((s) => [s.id, s.at]));
+  const [weeks, trip] = $('#stage-pair .phone');
+  A(weeks, [{ transform: 'translateX(620px) rotate(14deg)' }, { transform: 'rotate(5deg)' }], at.pair + 0.18, 0.85, OUT);
+  A(trip, [{ transform: 'translateY(1200px) rotate(-12deg)' }, { transform: 'rotate(-4deg)' }], at.pair + 0.05, 0.8, OUT);
+  // DuoGym changes theme, as its shader does.
+  A(document.getElementById('dark'), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], at.duo + 1.15, 0.8, INOUT);
+  A(document.getElementById('wipe'), [{ transform: 'none', opacity: 0 }, { transform: 'translateX(8px)', opacity: 1, offset: 0.02 }, { transform: 'translateX(405px)', opacity: 1, offset: 0.98 }, { transform: 'translateX(413px)', opacity: 0 }], at.duo + 1.15, 0.8, INOUT);
+  $('.poster').forEach((el, k) => A(el, [{ transform: 'translateY(1100px) rotate(20deg)' }, { transform: ['translate(-92px, 26px) rotate(-9deg)', 'translate(0, -30px)', 'translate(82px, 34px) rotate(8deg)'][k] }], at.punch + 0.05 + k * 0.13, 0.8, OUT));
+  A($('.note')[0], [{ opacity: 0 }, { opacity: 1 }], at.punch + 0.7, 0.3, 'linear');
+  A(document.getElementById('plus'), [{ transform: 'scale(0)' }, { transform: 'none' }], at.punch + 0.15, 0.5, BACK);
+  A(document.getElementById('plus'), [{ opacity: 1 }, { opacity: 0 }], at.end - 0.1, 0.2, 'linear', 'forwards');
+  $('#grid > div').forEach((el, k) => A(el, [{ transform: 'scale(0) rotate(-12deg)' }, { transform: 'none' }], at.end + 0.12 + k * 0.06, 0.55, BACK));
+  A(document.getElementById('fill'), [{ transform: `scaleX(${day})` }, { transform: 'scaleX(1)' }], at.end, 0.9, INOUT, 'forwards');
+
+  window.duration = DURATION;
+  window.seek = (t) => anims.forEach((a) => { a.currentTime = t * 1000; });
+  seek(0);
+  // Opened in a browser, it plays in a loop. The renderer sets #still.
+  if (location.hash !== '#still') { const t0 = performance.now(); (function tick() { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(tick); })(); }
+</script>
+</body>
+</html>
