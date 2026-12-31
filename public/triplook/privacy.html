@@ -31,7 +31,7 @@
     <a class="back" href="/triplook/">← Triplook</a>
     <p class="eyebrow">Triplook</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 30, 2026</p>
+    <p class="updated">Last updated: December 31, 2026</p>
 
     <p>This Privacy Policy explains how Triplook ("we", "us", the "App") handles your information. We built Triplook to be private by default: most of your data stays on your device and in your personal iCloud account.</p>
 
@@ -39,7 +39,7 @@
     <ul>
       <li><strong>Trips, garments, outfits, and packing lists</strong> you create are stored locally on your device and synced through <strong>Apple iCloud (CloudKit)</strong> to your own private iCloud account. We do not have access to this data.</li>
       <li><strong>Garment photos</strong> you capture are stored on your device and in your private iCloud. If you use an AI scan, the photo is also sent to our AI providers, as explained in section 2. Without scan credits, the background is removed on your device and the photo is not uploaded.</li>
-      <li><strong>Lookbook photos</strong> (selfies of outfits you wore) are stored only on your device and your private iCloud. <strong>They are never uploaded to our servers or sent to any third party.</strong></li>
+      <li><strong>Photos of what you wore</strong> (photo of the day and lookbook) are stored only on your device and your private iCloud. <strong>We never upload these photos to our servers.</strong> The only photo of you that leaves your device is the one you choose for Try it on, as explained in section 2.</li>
     </ul>
 
     <h2>2. Information processed by AI</h2>
@@ -50,10 +50,13 @@
     </ul>
     <p>The photo is sent before its background is removed, so anything else visible in it is sent too. We recommend photographing only the garment.</p>
     <p>When you ask for outfits, a capsule or a weekly plan, the App sends <strong>text only</strong> to Anthropic: your garments' labels, dates, weather, trip type or occasion, and your optional style preference.</p>
-    <p>We use these requests only to produce your results, not to identify you. <strong>Your Lookbook selfies are never sent for AI processing.</strong></p>
+    <p>We use these requests only to produce your results, not to identify you. Your photos of what you wore are never sent for AI processing.</p>
+    <p><strong>Try it on</strong> creates a picture of you wearing an outfit. It is optional. Before anything is sent, you choose a photo of yourself, confirm that it is you and that you are 18 or older, and agree to send it. The App then sends that photo and the pictures of the garments to our processing service, which uses <strong>Cloudflare</strong> (Workers AI) to check that the photo is suitable and to create the picture. We do not keep the photo or the result on our servers. The App keeps both on your device so you can see them again, and you can delete them in the App. Do not use photos of other people.</p>
 
     <h2>3. Location</h2>
-    <p>Location access is <strong>optional</strong>. By default you search for your destination manually. If you choose "use my location", we use your approximate location only to detect your current city and its weather. Weather data is provided by <strong>Apple Weather</strong> (WeatherKit).</p>
+    <p>The App does not ask for your device location. You search for your city and your destinations yourself.</p>
+    <p>When you add a photo of what you wore, the App reads the date and place saved in that photo. To show the name of the city, it sends only the coordinates, not the photo, to <strong>Apple Maps</strong>. You can change or remove the place at any time.</p>
+    <p>Weather data is provided by <strong>Apple Weather</strong> (WeatherKit).</p>
 
     <h2>4. Purchases</h2>
     <p>Subscriptions and one-time purchases are processed by <strong>Apple</strong> and managed through <strong>RevenueCat</strong>, which we use to validate purchases and manage your entitlements. RevenueCat may process a purchase identifier and device identifiers for this purpose. We never receive your full payment details.</p>
