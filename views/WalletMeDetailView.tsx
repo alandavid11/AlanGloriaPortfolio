@@ -48,7 +48,7 @@ const ARCHITECTURE = [
   'NFC that can’t be cloned. Tags are NTAG 424 DNA with Secure Unique NFC: each tap produces a one-time URL with a counter and a CMAC that the server verifies before it adds a stamp.',
   'Wallet passes as a live surface. Apple Wallet passes are served through the PassKit web service and Google Wallet passes through the Google Wallet API, so stamps, tiers and promos reach the customer’s phone in seconds.',
   'Mexican e-invoicing. CFDI 4.0 through Facturapi following the 2026 SAT rules, with global invoices, withholdings, cancellations and credit notes, and self-invoicing from a QR on the ticket, tested against the sandbox.',
-  'Releases that never break a sale. Signed automatic updates for Windows and Android ship over my own channel, download in the background and only install between sales. Publishing runs the 91 test suites first and stops on any failure, and verification scripts use mutations to prove each check catches the bug it guards.',
+  'Releases that never break a sale. Signed automatic updates for Windows and Android ship over my own channel, download in the background and only install between sales. Publishing runs the 161 test suites first and stops on any failure, and verification scripts use mutations to prove each check catches the bug it guards.',
 ];
 
 const SCREEN_DETAILS = [

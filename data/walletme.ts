@@ -114,7 +114,7 @@ export const ENGINEERING_PILLARS = [
   },
   {
     title: 'Releases that never break a sale',
-    body: 'Signed auto-updates over my own channel, installed only between sales. A release won’t publish if any of the 91 test suites fails.',
+    body: 'Signed auto-updates over my own channel, installed only between sales. A release won’t publish if any of the 161 test suites fails.',
   },
 ];
 
